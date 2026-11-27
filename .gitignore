@@ -9,3 +9,8 @@ walkthrough.md
 node_modules/
 dist/
 .vscode/
+.venv/
+.pytest_cache/
+# FiQA data and the vector index are large; rebuild with scripts/download_fiqa.py and scripts/build_index.py
+data/
+results/*.log

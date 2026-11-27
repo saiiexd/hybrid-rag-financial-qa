@@ -1,0 +1,66 @@
+"""The retrieval pipeline used by the API.
+
+Supported setups: BM25 only, dense only, or BM25 + dense fused with RRF, each
+optionally followed by a cross-encoder rerank. Which one runs is read from
+results/retrieval_dev.json ("selected"), the setup with the best nDCG@10 on
+the FiQA dev split. The test split was only used once, for the final numbers.
+"""
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+
+from finrag.bm25 import BM25, top_k
+from finrag.data import load_corpus
+from finrag.dense import DenseIndex
+from finrag.hybrid import rrf
+from finrag.rerank import Reranker
+
+INDEX = Path("data/index/nomic.npy")
+DEV_RESULTS = Path("results/retrieval_dev.json")
+
+
+@dataclass
+class RetrievalConfig:
+    first: str = "dense"  # "bm25", "dense" or "hybrid"
+    first_stage_k: int = 100  # candidates taken from each first-stage retriever
+    rrf_k: int = 60
+    bm25_weight: float = 1.0  # RRF weight of the BM25 list (dense is 1.0)
+    reranker: str | None = None  # cross-encoder model name, or None
+    depth: int = 20  # how many candidates the cross-encoder rescores
+
+    @classmethod
+    def from_dev_results(cls, path: Path = DEV_RESULTS) -> "RetrievalConfig":
+        selected = json.loads(path.read_text())["selected"]
+        return cls(**selected)
+
+
+class Retriever:
+    def __init__(self, config: RetrievalConfig | None = None):
+        self.config = config or (RetrievalConfig.from_dev_results() if DEV_RESULTS.exists() else RetrievalConfig())
+        self.doc_ids, self.texts = load_corpus()
+        self.id_to_text = dict(zip(self.doc_ids, self.texts))
+        c = self.config
+        self.bm25 = BM25().fit(self.texts) if c.first in ("bm25", "hybrid") else None
+        self.dense = DenseIndex.load(INDEX, self.doc_ids) if c.first in ("dense", "hybrid") else None
+        self.reranker = Reranker(c.reranker) if c.reranker else None
+
+    def _bm25(self, query: str, k: int) -> list[str]:
+        return [self.doc_ids[i] for i in top_k(self.bm25.scores(query), k)]
+
+    def _dense(self, query: str, k: int) -> list[str]:
+        return [self.doc_ids[i] for i in top_k(self.dense.scores(query), k)]
+
+    def search(self, query: str, k: int = 10) -> list[str]:
+        c = self.config
+        if c.first == "bm25":
+            ranked = self._bm25(query, c.first_stage_k)
+        elif c.first == "dense":
+            ranked = self._dense(query, c.first_stage_k)
+        else:
+            ranked = rrf([self._bm25(query, c.first_stage_k), self._dense(query, c.first_stage_k)],
+                         k=c.rrf_k, weights=[c.bm25_weight, 1.0])
+        if self.reranker is not None:
+            head = ranked[: c.depth]
+            ranked = self.reranker.rerank(query, head, [self.id_to_text[d] for d in head]) + ranked[c.depth :]
+        return ranked[:k]

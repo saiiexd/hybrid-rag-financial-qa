@@ -1,52 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minimal RAG Assistant</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>finrag</title>
+<style>
+  :root { --bg: #fafafa; --fg: #111; --muted: #666; --line: #ddd; --card: #fff; --hit: #111; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0e0e0e; --fg: #eee; --muted: #999; --line: #2a2a2a; --card: #161616; --hit: #eee; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 16px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 24px; font-size: 14px; }
+  form { display: flex; gap: 8px; }
+  input { flex: 1; padding: 10px 12px; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 6px; font: inherit; }
+  button { padding: 10px 16px; border: 1px solid var(--fg); background: var(--fg); color: var(--bg); border-radius: 6px; font: inherit; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: wait; }
+  #answer { margin: 24px 0 8px; white-space: pre-wrap; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .src { border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 10px 12px; margin: 10px 0; font-size: 14px; }
+  .src.cited { border-color: var(--hit); }
+  .src b { font-weight: 600; }
+  .src p { margin: 6px 0 0; color: var(--muted); max-height: 7.5em; overflow: hidden; }
+  .err { color: #c33; }
+</style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Minimal RAG Assistant</h1>
-            <p>Upload a document and ask questions based on its content.</p>
-        </header>
-
-        <section class="upload-section">
-            <div class="upload-card" id="drop-zone">
-                <input type="file" id="file-input" hidden accept=".pdf,.txt">
-                <div class="upload-content">
-                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
-                    </svg>
-                    <p>Click or Drag & Drop PDF/TXT</p>
-                    <span id="file-name">No file selected</span>
-                </div>
-            </div>
-            <button id="upload-btn" disabled>Upload & Process</button>
-            <div id="upload-status" class="status-msg"></div>
-        </section>
-
-        <section class="chat-section">
-            <div class="chat-box" id="chat-box">
-                <div class="message assistant">
-                    Hello! I'm your document assistant. Upload a file above to get started.
-                </div>
-            </div>
-            <div class="input-area">
-                <input type="text" id="query-input" placeholder="Ask a question about the document..." disabled>
-                <button id="send-btn" disabled>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
-                    </svg>
-                </button>
-            </div>
-        </section>
-    </div>
-    <script src="script.js"></script>
+<main>
+  <h1>finrag</h1>
+  <p class="sub">Answers personal-finance questions from the FiQA forum corpus (57,638 posts), with citations. Hybrid search (BM25 + embeddings), cross-encoder rerank, local Qwen3-4B.</p>
+  <form id="f">
+    <input id="q" placeholder="e.g. Are dividends taxed differently from capital gains?" required minlength="3" maxlength="500">
+    <button id="go">Ask</button>
+  </form>
+  <div id="answer"></div>
+  <div id="meta" class="meta"></div>
+  <div id="sources"></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  $("f").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    $("go").disabled = true;
+    $("answer").textContent = "Thinking...";
+    $("meta").textContent = "";
+    $("sources").replaceChildren();
+    try {
+      const r = await fetch("/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+                                       body: JSON.stringify({ question: $("q").value }) });
+      const body = await r.json();
+      if (!r.ok) throw new Error(body.detail || r.statusText);
+      $("answer").textContent = body.answer;
+      const cited = body.sources.filter((s) => s.cited).length;
+      $("meta").textContent = `${body.seconds}s · cited ${cited} of ${body.sources.length} sources` +
+        (body.invalid_citations.length ? ` · invalid citations: ${body.invalid_citations.join(" ")}` : "");
+      for (const s of body.sources) {
+        const div = document.createElement("div");
+        div.className = "src" + (s.cited ? " cited" : "");
+        const head = document.createElement("b");
+        head.textContent = `[${s.label}] doc ${s.doc_id}` + (s.cited ? " · cited" : "");
+        const p = document.createElement("p");
+        p.textContent = s.text;
+        div.append(head, p);
+        $("sources").append(div);
+      }
+    } catch (err) {
+      $("answer").innerHTML = "";
+      const span = document.createElement("span");
+      span.className = "err";
+      span.textContent = "Error: " + err.message;
+      $("answer").append(span);
+    } finally {
+      $("go").disabled = false;
+    }
+  });
+</script>
 </body>
 </html>
