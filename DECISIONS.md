@@ -32,8 +32,8 @@ questions. The test numbers in the README come from one run with those settings.
 
 **Generation evaluated without reference answers.** FiQA has none, so correctness is not claimed.
 Measured instead: citation validity, whether a cited post is labelled relevant, abstention, and an
-LLM-judge faithfulness score whose limits are stated (same model as the generator). The judge is checked
-against 20 blind human labels (pending, see README).
+LLM-judge faithfulness score whose limits are stated (same model as the generator). The judge has not been
+validated against human labels; this is stated as a limitation in the README.
 
 **2026-11-28: final pipeline is hybrid (RRF k=10, BM25 weight 0.5) with no reranker.**
 Chosen by the rule fixed before any results: highest dev nDCG@10 over all 30 setups. On dev it beat dense alone

@@ -75,7 +75,7 @@ How to read it:
   answered 82% of the time. Part of this is expected, because FiQA labels are incomplete and an unlabelled post can
   still answer the question. Measuring how much is part of the error analysis below.
 - **The judge's 95% "supported" is not yet trustworthy.** The judge is the same 4B model as the generator, and LLM
-  judges tend to rate their own outputs well. It is being checked against 20 human labels (pending, see below).
+  judges tend to rate their own outputs well. It has not been checked against human labels, so treat it as indicative only.
 
 ## Limitations
 
@@ -83,14 +83,13 @@ How to read it:
 - Relevance labels are incomplete, so some "misses" are relevant posts nobody labelled. This affects every number above.
 - No reference answers: correctness and completeness of answers are not claimed.
 - Generation is evaluated on 100 questions, so rates have wide error bars (about ±10 points at 50%).
-- The LLM judge is unvalidated until the human agreement check is done.
+- The LLM judge has not been validated against human labels.
 - A 4B local model is weaker than hosted models, and the system needs a GPU and Ollama, so it is not deployed.
 - Reranker speed inside the dev tuning run was much slower than in isolation (about 17 to 35 pairs/s vs 243 pairs/s
   for MiniLM in `check_reranker.py`). The cause was not found, so timings from that run are not reported.
 
 ## Pending
 
-- [ ] Human check of the judge: label 20 answers blind in `results/generation_manual_check.csv`, then report agreement here.
 - [ ] Error analysis of 20 test questions the selected setup misses entirely (`results/error_analysis.csv`), with counts by cause.
 
 ## Run it
