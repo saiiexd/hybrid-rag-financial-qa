@@ -6,6 +6,22 @@ against FiQA's human relevance labels, and settings were chosen on the dev split
 
 Everything runs locally (Ollama + Hugging Face models) on a 6 GB laptop GPU. There is no paid API.
 
+![finrag web page: an answer with citations D1 to D3 and the five source posts](docs/screenshot.png)
+
+## At a glance
+
+- **Retrieval:** hybrid search (BM25 written from scratch + dense embeddings, merged with weighted reciprocal rank
+  fusion) reaches **0.391 nDCG@10** on 648 FiQA test questions, beating dense search alone by 0.014 (95% CI
+  excludes zero). BM25 alone scores 0.243, close to the published 0.236.
+- **Method:** 30 setups tuned on the dev split; the test split was run once. A cross-encoder reranker was tested
+  and dropped because it did not help on top of dense search.
+- **Error analysis:** in 64% of the 212 test misses the right post was retrieved but ranked too low, and low
+  word overlap is about 10 times more common in misses than in hits.
+- **Generation:** a local 4B model answers from the top 5 posts with citations: 100% of answers cite a post, none
+  cite a post they were not given, and 93% cite a correct post when one was available.
+- **Honest limits:** answer correctness is not measured (FiQA has no reference answers), and the LLM judge is not
+  validated against human labels.
+
 ## Pipeline
 
 ```
@@ -98,7 +114,7 @@ How to read it:
 - **Citation format is reliable** (100% cite, 0 invalid labels). When a relevant post is in the context, the model cites it 93% of the time.
 - **The model rarely abstains when retrieval misses.** When no labelled-relevant post was in the top 5, it still
   answered 82% of the time. Part of this is expected, because FiQA labels are incomplete and an unlabelled post can
-  still answer the question. Measuring how much is part of the error analysis below.
+  still answer the question. How much of this is a labelling gap was not measured.
 - **The judge's 95% "supported" is not yet trustworthy.** The judge is the same 4B model as the generator, and LLM
   judges tend to rate their own outputs well. It has not been checked against human labels, so treat it as indicative only.
 
@@ -110,7 +126,8 @@ How to read it:
 - Generation is evaluated on 100 questions, so rates have wide error bars (about ±10 points at 50%).
 - The LLM judge has not been validated against human labels, and the error analysis is automatic, not a
   hand review of individual misses. `scripts/label.py` supports both human checks if they are done later.
-- A 4B local model is weaker than hosted models, and the system needs a GPU and Ollama, so it is not deployed.
+- A 4B local model is weaker than hosted models, and live questions need a GPU and Ollama. Without them, the page
+  replays recorded answers (see below).
 - Reranker speed inside the dev tuning run was much slower than in isolation (about 17 to 35 pairs/s vs 243 pairs/s
   for MiniLM in `check_reranker.py`). The cause was not found, so timings from that run are not reported.
 
@@ -132,7 +149,7 @@ uv run python scripts/check_reranker.py                # dev only: reranker wiri
 uv run python scripts/analyze_misses.py                # error analysis of all test misses
 uv run python scripts/eval_generation.py --n 100       # writes results/generation_test.json
 uv run python scripts/record_demo.py                   # needs the server running; writes static/demo.json
-uv run pytest                                     # 18 tests, no GPU or Ollama needed
+uv run pytest                                     # 20 tests, no GPU or Ollama needed
 
 uv run uvicorn finrag.serve:app --port 8000       # API + web page at http://127.0.0.1:8000
 ```
@@ -159,8 +176,16 @@ Try it locally with `python -m http.server -d static 8765`.
 src/finrag/   data.py, metrics.py, bm25.py, dense.py, hybrid.py, rerank.py, retriever.py, generate.py, serve.py
 scripts/      download_fiqa.py, build_index.py, eval_retrieval.py, check_reranker.py, analyze_misses.py, eval_generation.py, record_demo.py, error_analysis_sheet.py, label.py
 tests/        metric, BM25, generation-parsing and API tests
+static/       the web page (index.html) and its recorded demo (demo.json)
 results/      every number in this README
+docs/         README screenshot
 DECISIONS.md  what was decided and why
 ```
+
+## Data
+
+FiQA-2018 from the BEIR benchmark (Maia et al., 2018; Thakur et al., 2021), downloaded from the Hugging Face
+datasets `BeIR/fiqa` and `BeIR/fiqa-qrels`, licensed CC BY-SA 4.0. The data is not stored in this repository;
+`scripts/download_fiqa.py` fetches it.
 
 The previous version (Cohere API, upload-a-PDF, no evaluation) is in git history on `main`.
