@@ -5,8 +5,8 @@ from dataclasses import dataclass
 import pytest
 from fastapi.testclient import TestClient
 
-from finrag.generate import Answer
-from finrag.serve import app
+from hybrid_rag.generate import Answer
+from hybrid_rag.serve import app
 
 
 @dataclass

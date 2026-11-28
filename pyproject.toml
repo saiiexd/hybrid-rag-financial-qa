@@ -1,6 +1,6 @@
 [project]
-name = "finrag"
-version = "0.2.0"
+name = "hybrid-rag"
+version = "2.1.0"
 description = "Hybrid retrieval-augmented generation for financial Q&A, measured on the FiQA benchmark"
 requires-python = ">=3.13"
 dependencies = [

@@ -4,7 +4,7 @@ The web page uses the recording when there is no API behind it (for example
 when static/ is hosted as a plain website), and says clearly that the answers
 are recorded. Nothing in the recording is edited by hand.
 
-Start the server first:  uv run uvicorn finrag.serve:app --port 8000
+Start the server first:  uv run uvicorn hybrid_rag.serve:app --port 8000
 Then:                    uv run python scripts/record_demo.py
 """
 

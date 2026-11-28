@@ -1,6 +1,6 @@
 """HTTP API and a small web page for asking questions.
 
-Run:  uv run uvicorn finrag.serve:app --port 8000
+Run:  uv run uvicorn hybrid_rag.serve:app --port 8000
 Then open http://127.0.0.1:8000
 
 The retriever is loaded once at startup (about 10 s: BM25 build + vector
@@ -17,8 +17,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-from finrag import generate
-from finrag.bm25 import match_spans
+from hybrid_rag import generate
+from hybrid_rag.bm25 import match_spans
 
 ROOT = Path(__file__).resolve().parents[2]
 STATIC = ROOT / "static"
@@ -36,7 +36,7 @@ class Question(BaseModel):
 async def lifespan(app: FastAPI):
     # Tests set app.state.retriever to a fake before startup, so only load the real one if missing.
     if getattr(app.state, "retriever", None) is None:
-        from finrag.retriever import Retriever
+        from hybrid_rag.retriever import Retriever
 
         app.state.retriever = Retriever()
     if getattr(app.state, "answer_fn", None) is None:
@@ -44,7 +44,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="finrag", lifespan=lifespan)
+app = FastAPI(title="Hybrid RAG for Financial QA", lifespan=lifespan)
 
 
 @app.get("/health")

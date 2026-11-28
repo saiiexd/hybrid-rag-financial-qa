@@ -5,9 +5,9 @@ import math
 import numpy as np
 import pytest
 
-from finrag.bm25 import BM25, tokenize, top_k
-from finrag.hybrid import rrf
-from finrag.metrics import evaluate_run, mrr_at_k, ndcg_at_k, recall_at_k
+from hybrid_rag.bm25 import BM25, tokenize, top_k
+from hybrid_rag.hybrid import rrf
+from hybrid_rag.metrics import evaluate_run, mrr_at_k, ndcg_at_k, recall_at_k
 
 
 def test_recall():

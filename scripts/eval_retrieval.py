@@ -22,13 +22,13 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from finrag.bm25 import BM25, top_k
-from finrag.data import load_corpus, load_qrels, load_queries
-from finrag.dense import QUERY_PREFIX, DenseIndex, embed
-from finrag.hybrid import rrf
-from finrag.metrics import evaluate_run, ndcg_at_k
-from finrag.rerank import DEFAULT_MODEL, Reranker
-from finrag.retriever import INDEX
+from hybrid_rag.bm25 import BM25, top_k
+from hybrid_rag.data import load_corpus, load_qrels, load_queries
+from hybrid_rag.dense import QUERY_PREFIX, DenseIndex, embed
+from hybrid_rag.hybrid import rrf
+from hybrid_rag.metrics import evaluate_run, ndcg_at_k
+from hybrid_rag.rerank import DEFAULT_MODEL, Reranker
+from hybrid_rag.retriever import INDEX
 
 RESULTS = Path("results")
 CACHE = RESULTS / "cache"

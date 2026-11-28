@@ -25,11 +25,11 @@ from pathlib import Path
 
 import numpy as np
 
-from finrag.bm25 import BM25, tokenize, top_k
-from finrag.data import load_corpus, load_qrels, load_queries
-from finrag.dense import MAX_CHARS, QUERY_PREFIX, DenseIndex, embed
-from finrag.hybrid import rrf
-from finrag.retriever import INDEX, RetrievalConfig
+from hybrid_rag.bm25 import BM25, tokenize, top_k
+from hybrid_rag.data import load_corpus, load_qrels, load_queries
+from hybrid_rag.dense import MAX_CHARS, QUERY_PREFIX, DenseIndex, embed
+from hybrid_rag.hybrid import rrf
+from hybrid_rag.retriever import INDEX, RetrievalConfig
 
 OUT = Path("results/miss_analysis.json")
 

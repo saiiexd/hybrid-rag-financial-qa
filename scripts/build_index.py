@@ -13,8 +13,8 @@ from pathlib import Path
 import httpx
 import numpy as np
 
-from finrag.data import load_corpus
-from finrag.dense import DOC_PREFIX, DenseIndex, embed
+from hybrid_rag.data import load_corpus
+from hybrid_rag.dense import DOC_PREFIX, DenseIndex, embed
 
 OUT = Path("data/index/nomic.npy")
 PARTS = Path("data/index/parts")

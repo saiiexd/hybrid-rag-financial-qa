@@ -11,11 +11,11 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from finrag.bm25 import BM25, top_k
-from finrag.data import load_corpus
-from finrag.dense import DenseIndex
-from finrag.hybrid import rrf
-from finrag.rerank import Reranker
+from hybrid_rag.bm25 import BM25, top_k
+from hybrid_rag.data import load_corpus
+from hybrid_rag.dense import DenseIndex
+from hybrid_rag.hybrid import rrf
+from hybrid_rag.rerank import Reranker
 
 INDEX = Path("data/index/nomic.npy")
 DEV_RESULTS = Path("results/retrieval_dev.json")

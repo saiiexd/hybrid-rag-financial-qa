@@ -1,4 +1,6 @@
-# finrag: measured retrieval-augmented generation on FiQA
+# Hybrid RAG for Financial QA
+
+Measured retrieval-augmented generation on the FiQA-2018 benchmark.
 
 A question-answering system for personal-finance and investing questions. It retrieves forum posts from
 the FiQA-2018 corpus (57,638 posts) and has a local LLM answer with citations to them. Every stage is measured
@@ -6,10 +8,10 @@ against FiQA's human relevance labels, and settings were chosen on the dev split
 
 Everything runs locally (Ollama + Hugging Face models) on a 6 GB laptop GPU. There is no paid API.
 
-**Demo:** https://saiiexd.github.io/rag-from-scratch/ replays real answers recorded from the local system
+**Demo:** https://saiiexd.github.io/hybrid-rag-financial-qa/ replays real answers recorded from the local system
 (live questions need the local setup below).
 
-![finrag web page: an answer with citations D1 to D3 and the five source posts](docs/screenshot.png)
+![Web page: an answer with citations D1 to D3 and the five source posts](docs/screenshot.png)
 
 ## At a glance
 
@@ -154,7 +156,7 @@ uv run python scripts/eval_generation.py --n 100       # writes results/generati
 uv run python scripts/record_demo.py                   # needs the server running; writes static/demo.json
 uv run pytest                                     # 20 tests, no GPU or Ollama needed
 
-uv run uvicorn finrag.serve:app --port 8000       # API + web page at http://127.0.0.1:8000
+uv run uvicorn hybrid_rag.serve:app --port 8000       # API + web page at http://127.0.0.1:8000
 ```
 
 The API reads the selected setup from `results/retrieval_dev.json`. Endpoints:
@@ -177,7 +179,7 @@ Try it locally with `python -m http.server -d static 8765`. The same page is pub
 ## Layout
 
 ```
-src/finrag/   data.py, metrics.py, bm25.py, dense.py, hybrid.py, rerank.py, retriever.py, generate.py, serve.py
+src/hybrid_rag/   data.py, metrics.py, bm25.py, dense.py, hybrid.py, rerank.py, retriever.py, generate.py, serve.py
 scripts/      download_fiqa.py, build_index.py, eval_retrieval.py, check_reranker.py, analyze_misses.py, eval_generation.py, record_demo.py, error_analysis_sheet.py, label.py
 tests/        metric, BM25, generation-parsing and API tests
 static/       the web page (index.html) and its recorded demo (demo.json)

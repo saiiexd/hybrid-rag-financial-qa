@@ -14,10 +14,10 @@ import json
 import time
 from pathlib import Path
 
-from finrag.bm25 import BM25, top_k
-from finrag.data import load_corpus, load_qrels, load_queries
-from finrag.metrics import evaluate_run
-from finrag.rerank import DEFAULT_MODEL, Reranker
+from hybrid_rag.bm25 import BM25, top_k
+from hybrid_rag.data import load_corpus, load_qrels, load_queries
+from hybrid_rag.metrics import evaluate_run
+from hybrid_rag.rerank import DEFAULT_MODEL, Reranker
 
 
 def main() -> None:

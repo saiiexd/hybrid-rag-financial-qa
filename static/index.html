@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>finrag</title>
+<title>Hybrid RAG for Financial QA</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f7a4d'/%3E%3Cpath d='M7 11c6 0 8 10 18 10M7 21c6 0 8-10 18-10' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,6 +37,7 @@
 
   header .brand { font: 600 40px/1 var(--serif); letter-spacing: -0.02em; margin: 0; }
   header .brand span { color: var(--ok); }
+  header .brand small { font: 400 20px/1 var(--sans); color: var(--muted); letter-spacing: 0; white-space: nowrap; }
   header p { margin: 8px 0 0; color: var(--muted); }
   .banner { margin: 18px 0 0; padding: 10px 14px; background: var(--card); border: 1px solid var(--rule-strong);
             border-left: 3px solid var(--kw); border-radius: 10px; font-size: 14px; color: var(--muted); }
@@ -128,6 +129,7 @@
   @media (max-width: 700px) {
     main { padding: 28px 16px 64px; }
     header .brand { font-size: 32px; }
+    header .brand small { display: block; margin-top: 8px; font-size: 16px; }
     form { flex-direction: column; }
     #go { padding: 12px; }
     .examples { flex-wrap: nowrap; overflow-x: auto; margin-right: -16px; padding: 2px 16px 6px 0; scrollbar-width: none;
@@ -146,7 +148,7 @@
 <body>
 <main>
   <header>
-    <h1 class="brand">fin<span>rag</span></h1>
+    <h1 class="brand">Hybrid <span>RAG</span> <small>for Financial QA</small></h1>
     <p>Answers personal-finance questions from 57,638 forum posts, and shows the posts it used.</p>
     <p class="banner hidden" id="banner"></p>
   </header>
@@ -249,7 +251,7 @@ async function ask() {
   } catch (err) {
     if (id !== runId) return;
     setAnswerText("error", err.status === 503 ? "The language model is not reachable, so no answer was written. Is Ollama running? The sources below still work."
-      : err.status ? err.message : "Cannot reach the finrag server. Is it running?");
+      : err.status ? err.message : "Cannot reach the server. Is it running?");
   } finally {
     if (id === runId) $("go").disabled = false;
   }

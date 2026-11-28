@@ -1,4 +1,4 @@
-from finrag.generate import ABSTAIN, build_prompt, is_abstention, parse_citations
+from hybrid_rag.generate import ABSTAIN, build_prompt, is_abstention, parse_citations
 
 
 def test_parse_citations_keeps_first_use_order_and_dedupes():

@@ -14,7 +14,7 @@ import json
 import random
 from pathlib import Path
 
-from finrag.data import load_corpus, load_qrels, load_queries
+from hybrid_rag.data import load_corpus, load_qrels, load_queries
 
 RESULTS = Path("results")
 OUT = RESULTS / "error_analysis.csv"

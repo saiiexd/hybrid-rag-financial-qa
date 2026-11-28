@@ -30,8 +30,8 @@ from pathlib import Path
 import httpx
 import numpy as np
 
-from finrag.data import load_corpus, load_qrels, load_queries
-from finrag.generate import GEN_MODEL, PASSAGE_CHARS, answer, chat
+from hybrid_rag.data import load_corpus, load_qrels, load_queries
+from hybrid_rag.generate import GEN_MODEL, PASSAGE_CHARS, answer, chat
 
 RESULTS = Path("results")
 CONTEXT_K = 5
