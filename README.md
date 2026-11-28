@@ -91,7 +91,7 @@ How to read it:
 ## Pending (owner: Sai)
 
 - [ ] Human check of the judge: label 20 answers blind in `results/generation_manual_check.csv`, then report agreement here.
-- [ ] Error analysis of 20 test questions the selected setup misses entirely, with counts by cause.
+- [ ] Error analysis of 20 test questions the selected setup misses entirely (`results/error_analysis.csv`), with counts by cause.
 
 ## Run it
 
@@ -135,7 +135,7 @@ Try it locally with `python -m http.server -d static 8765`.
 
 ```
 src/finrag/   data.py, metrics.py, bm25.py, dense.py, hybrid.py, rerank.py, retriever.py, generate.py, serve.py
-scripts/      download_fiqa.py, build_index.py, eval_retrieval.py, check_reranker.py, eval_generation.py, record_demo.py
+scripts/      download_fiqa.py, build_index.py, eval_retrieval.py, check_reranker.py, eval_generation.py, record_demo.py, error_analysis_sheet.py
 tests/        metric, BM25, generation-parsing and API tests
 results/      every number in this README
 DECISIONS.md  what was decided and why
