@@ -6,6 +6,9 @@ against FiQA's human relevance labels, and settings were chosen on the dev split
 
 Everything runs locally (Ollama + Hugging Face models) on a 6 GB laptop GPU. There is no paid API.
 
+**Demo:** https://saiiexd.github.io/rag-from-scratch/ replays real answers recorded from the local system
+(live questions need the local setup below).
+
 ![finrag web page: an answer with citations D1 to D3 and the five source posts](docs/screenshot.png)
 
 ## At a glance
@@ -168,7 +171,8 @@ runs a question directly.
 **Recorded demo (no GPU needed to view).** `scripts/record_demo.py` saves real `/ask` outputs for nine fixed
 questions, plus the measured results, into `static/demo.json`. When the page finds no API behind it (for example
 when `static/` is served as a plain website), it replays those recordings and says clearly that they are recorded.
-Try it locally with `python -m http.server -d static 8765`.
+Try it locally with `python -m http.server -d static 8765`. The same page is published to GitHub Pages by
+`.github/workflows/pages.yml` on every push that changes `static/`.
 
 ## Layout
 
