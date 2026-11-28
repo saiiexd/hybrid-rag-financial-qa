@@ -1,0 +1,242 @@
+{
+  "split": "dev",
+  "queries": 500,
+  "first_stage_k": 100,
+  "selection_metric": "ndcg@10",
+  "selected": {
+    "first": "hybrid",
+    "rrf_k": 10,
+    "bm25_weight": 0.5
+  },
+  "selected_name": "hybrid rrf_k=10 bm25_w=0.5",
+  "best_hybrid": {
+    "first": "hybrid",
+    "rrf_k": 10,
+    "bm25_weight": 0.5
+  },
+  "best_rerank": {
+    "first": "dense",
+    "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "depth": 10
+  },
+  "rows": {
+    "hybrid rrf_k=10 bm25_w=0.5": {
+      "recall@5": 0.389,
+      "recall@10": 0.4765,
+      "recall@100": 0.697,
+      "ndcg@10": 0.4042,
+      "mrr@10": 0.4846
+    },
+    "hybrid rrf_k=10 bm25_w=0.25": {
+      "recall@5": 0.3938,
+      "recall@10": 0.4738,
+      "recall@100": 0.7022,
+      "ndcg@10": 0.4036,
+      "mrr@10": 0.4806
+    },
+    "hybrid rrf_k=30 bm25_w=0.25": {
+      "recall@5": 0.3889,
+      "recall@10": 0.4669,
+      "recall@100": 0.6986,
+      "ndcg@10": 0.4014,
+      "mrr@10": 0.4853
+    },
+    "dense": {
+      "recall@5": 0.3888,
+      "recall@10": 0.4657,
+      "recall@100": 0.6959,
+      "ndcg@10": 0.3978,
+      "mrr@10": 0.4774
+    },
+    "hybrid rrf_k=60 bm25_w=0.25": {
+      "recall@5": 0.3854,
+      "recall@10": 0.4597,
+      "recall@100": 0.6959,
+      "ndcg@10": 0.3961,
+      "mrr@10": 0.4803
+    },
+    "dense + rerank ms-marco-MiniLM-L-6-v2 depth=10": {
+      "recall@5": 0.3854,
+      "recall@10": 0.4657,
+      "recall@100": 0.6959,
+      "ndcg@10": 0.3932,
+      "mrr@10": 0.469
+    },
+    "hybrid rrf_k=30 bm25_w=0.5": {
+      "recall@5": 0.3737,
+      "recall@10": 0.466,
+      "recall@100": 0.7003,
+      "ndcg@10": 0.3916,
+      "mrr@10": 0.4699
+    },
+    "hybrid rrf_k=10 bm25_w=0.5 + rerank ms-marco-MiniLM-L-6-v2 depth=10": {
+      "recall@5": 0.3895,
+      "recall@10": 0.4765,
+      "recall@100": 0.697,
+      "ndcg@10": 0.3907,
+      "mrr@10": 0.4548
+    },
+    "hybrid rrf_k=100 bm25_w=0.25": {
+      "recall@5": 0.3754,
+      "recall@10": 0.4503,
+      "recall@100": 0.6959,
+      "ndcg@10": 0.3878,
+      "mrr@10": 0.4723
+    },
+    "hybrid rrf_k=10 bm25_w=0.5 + rerank bge-reranker-base depth=10": {
+      "recall@5": 0.3903,
+      "recall@10": 0.4765,
+      "recall@100": 0.697,
+      "ndcg@10": 0.3876,
+      "mrr@10": 0.4466
+    },
+    "dense + rerank ms-marco-MiniLM-L-6-v2 depth=20": {
+      "recall@5": 0.3831,
+      "recall@10": 0.464,
+      "recall@100": 0.6959,
+      "ndcg@10": 0.3843,
+      "mrr@10": 0.4543
+    },
+    "dense + rerank bge-reranker-base depth=10": {
+      "recall@5": 0.3829,
+      "recall@10": 0.4657,
+      "recall@100": 0.6959,
+      "ndcg@10": 0.3827,
+      "mrr@10": 0.4449
+    },
+    "hybrid rrf_k=10 bm25_w=0.5 + rerank ms-marco-MiniLM-L-6-v2 depth=20": {
+      "recall@5": 0.3795,
+      "recall@10": 0.4606,
+      "recall@100": 0.697,
+      "ndcg@10": 0.3816,
+      "mrr@10": 0.4482
+    },
+    "hybrid rrf_k=60 bm25_w=0.5": {
+      "recall@5": 0.3632,
+      "recall@10": 0.4443,
+      "recall@100": 0.7022,
+      "ndcg@10": 0.3801,
+      "mrr@10": 0.4624
+    },
+    "hybrid rrf_k=10 bm25_w=1.0": {
+      "recall@5": 0.3701,
+      "recall@10": 0.4387,
+      "recall@100": 0.6856,
+      "ndcg@10": 0.379,
+      "mrr@10": 0.46
+    },
+    "dense + rerank ms-marco-MiniLM-L-6-v2 depth=50": {
+      "recall@5": 0.3734,
+      "recall@10": 0.4557,
+      "recall@100": 0.6959,
+      "ndcg@10": 0.3777,
+      "mrr@10": 0.4479
+    },
+    "hybrid rrf_k=100 bm25_w=0.5": {
+      "recall@5": 0.3604,
+      "recall@10": 0.4369,
+      "recall@100": 0.6959,
+      "ndcg@10": 0.3771,
+      "mrr@10": 0.4607
+    },
+    "dense + rerank ms-marco-MiniLM-L-6-v2 depth=100": {
+      "recall@5": 0.3742,
+      "recall@10": 0.4511,
+      "recall@100": 0.6959,
+      "ndcg@10": 0.3754,
+      "mrr@10": 0.4459
+    },
+    "hybrid rrf_k=10 bm25_w=0.5 + rerank ms-marco-MiniLM-L-6-v2 depth=50": {
+      "recall@5": 0.3692,
+      "recall@10": 0.4528,
+      "recall@100": 0.697,
+      "ndcg@10": 0.3744,
+      "mrr@10": 0.4443
+    },
+    "hybrid rrf_k=10 bm25_w=0.5 + rerank bge-reranker-base depth=20": {
+      "recall@5": 0.3759,
+      "recall@10": 0.4643,
+      "recall@100": 0.697,
+      "ndcg@10": 0.3726,
+      "mrr@10": 0.4261
+    },
+    "hybrid rrf_k=30 bm25_w=1.0": {
+      "recall@5": 0.3554,
+      "recall@10": 0.427,
+      "recall@100": 0.6856,
+      "ndcg@10": 0.3701,
+      "mrr@10": 0.4515
+    },
+    "dense + rerank bge-reranker-base depth=20": {
+      "recall@5": 0.3642,
+      "recall@10": 0.4538,
+      "recall@100": 0.6959,
+      "ndcg@10": 0.37,
+      "mrr@10": 0.4338
+    },
+    "hybrid rrf_k=10 bm25_w=0.5 + rerank ms-marco-MiniLM-L-6-v2 depth=100": {
+      "recall@5": 0.365,
+      "recall@10": 0.4391,
+      "recall@100": 0.697,
+      "ndcg@10": 0.3685,
+      "mrr@10": 0.441
+    },
+    "hybrid rrf_k=60 bm25_w=1.0": {
+      "recall@5": 0.3503,
+      "recall@10": 0.4222,
+      "recall@100": 0.6856,
+      "ndcg@10": 0.3653,
+      "mrr@10": 0.4473
+    },
+    "hybrid rrf_k=100 bm25_w=1.0": {
+      "recall@5": 0.3477,
+      "recall@10": 0.4113,
+      "recall@100": 0.6856,
+      "ndcg@10": 0.3604,
+      "mrr@10": 0.4444
+    },
+    "dense + rerank bge-reranker-base depth=50": {
+      "recall@5": 0.3434,
+      "recall@10": 0.4377,
+      "recall@100": 0.6959,
+      "ndcg@10": 0.346,
+      "mrr@10": 0.4038
+    },
+    "hybrid rrf_k=10 bm25_w=0.5 + rerank bge-reranker-base depth=50": {
+      "recall@5": 0.3504,
+      "recall@10": 0.4305,
+      "recall@100": 0.697,
+      "ndcg@10": 0.3418,
+      "mrr@10": 0.3961
+    },
+    "hybrid rrf_k=10 bm25_w=0.5 + rerank bge-reranker-base depth=100": {
+      "recall@5": 0.329,
+      "recall@10": 0.4172,
+      "recall@100": 0.697,
+      "ndcg@10": 0.3253,
+      "mrr@10": 0.3766
+    },
+    "dense + rerank bge-reranker-base depth=100": {
+      "recall@5": 0.3271,
+      "recall@10": 0.4087,
+      "recall@100": 0.6959,
+      "ndcg@10": 0.3252,
+      "mrr@10": 0.38
+    },
+    "bm25": {
+      "recall@5": 0.2542,
+      "recall@10": 0.3098,
+      "recall@100": 0.5208,
+      "ndcg@10": 0.2599,
+      "mrr@10": 0.3199
+    }
+  },
+  "timing_ms_per_query": {
+    "bm25_ms": 0.25,
+    "dense_ms (batched query embedding + search)": 27.6
+  },
+  "rerank_ms_per_pair (this run, 0 if all cached)": {
+    "cross-encoder/ms-marco-MiniLM-L-6-v2": 44.308,
+    "BAAI/bge-reranker-base": 42.22
+  }
+}

@@ -13,8 +13,9 @@ Judge-based (subjective, see README limitations):
   - faithfulness    : an LLM judge says whether every claim is supported by the
                       passages (SUPPORTED / PARTIAL / UNSUPPORTED)
 
-Also writes results/generation_manual_check.csv: 20 answers for a human to label,
-so the judge can be checked against a person.
+Also writes results/generation_manual_check.csv: 20 answers for a human to label
+blind (the judge verdict is not in the file), so the judge can be checked
+against a person afterwards.
 
 Usage: uv run python scripts/eval_generation.py [--n 100] [--no-judge]
 """
@@ -132,12 +133,18 @@ def main() -> None:
         summary["faithfulness (judge, answered)"] = {"judge": JUDGE_MODEL, "n": len(judged), **counts}
 
     (RESULTS / "generation_test.json").write_text(json.dumps({"summary": summary, "rows": rows}, indent=2))
-    with open(RESULTS / "generation_manual_check.csv", "w", newline="") as f:
+    manual = RESULTS / "generation_manual_check.csv"
+    if manual.exists():  # never overwrite human labels
+        print(f"{manual} exists, not overwritten")
+        print(json.dumps(summary, indent=2))
+        return
+    with open(manual, "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["qid", "question", "answer", "passages", "judge", "your_label (SUPPORTED/PARTIAL/UNSUPPORTED)"])
+        # No judge column: label blind, then compare with "faithfulness" in generation_test.json.
+        w.writerow(["qid", "question", "answer", "passages", "your_label (SUPPORTED/PARTIAL/UNSUPPORTED)"])
         for r in [r for r in rows if not r["abstained"]][:20]:
             ps = "\n\n".join(f"[D{i}] {id_to_text[d][:PASSAGE_CHARS]}" for i, d in enumerate(r["context_ids"], start=1))
-            w.writerow([r["qid"], r["question"], r["answer"], ps, r.get("faithfulness", ""), ""])
+            w.writerow([r["qid"], r["question"], r["answer"], ps, ""])
     print(json.dumps(summary, indent=2))
 
 

@@ -37,6 +37,18 @@ def tokenize(text: str) -> list[str]:
     return _stemmer.stemWords(words)
 
 
+def match_spans(text: str, query: str) -> list[tuple[int, int]]:
+    """Character spans of the words in text that BM25 matches to the query.
+
+    A word matches when its stem equals a query stem, so "taxes" in the text
+    matches "taxed" in the query. Used to highlight keyword hits on the web page.
+    """
+    query_stems = set(tokenize(query))
+    matches = [m for m in TOKEN_RE.finditer(text.lower()) if m.group() not in STOPWORDS]
+    stems = _stemmer.stemWords([m.group() for m in matches])
+    return [(m.start(), m.end()) for m, s in zip(matches, stems) if s in query_stems]
+
+
 class BM25:
     def __init__(self, k1: float = 0.9, b: float = 0.4):
         # k1=0.9, b=0.4 are the Anserini/Pyserini defaults. (The original BEIR paper used

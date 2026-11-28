@@ -1,0 +1,70 @@
+{
+  "split": "test",
+  "queries": 648,
+  "selected": "hybrid (best on dev)",
+  "rows": {
+    "bm25": {
+      "config": "bm25",
+      "recall@5": 0.2324,
+      "recall@10": 0.3042,
+      "recall@100": 0.534,
+      "ndcg@10": 0.2428,
+      "mrr@10": 0.3061,
+      "ndcg@10 diff vs selected (95% CI)": {
+        "diff": -0.1477,
+        "ci": [
+          -0.1676,
+          -0.1277
+        ]
+      }
+    },
+    "dense": {
+      "config": "dense",
+      "recall@5": 0.3701,
+      "recall@10": 0.4504,
+      "recall@100": 0.6817,
+      "ndcg@10": 0.3768,
+      "mrr@10": 0.4549,
+      "ndcg@10 diff vs selected (95% CI)": {
+        "diff": -0.0137,
+        "ci": [
+          -0.0234,
+          -0.0043
+        ]
+      }
+    },
+    "hybrid (best on dev)": {
+      "config": "hybrid rrf_k=10 bm25_w=0.5",
+      "recall@5": 0.3848,
+      "recall@10": 0.4686,
+      "recall@100": 0.6877,
+      "ndcg@10": 0.3905,
+      "mrr@10": 0.4675
+    },
+    "best rerank setup on dev": {
+      "config": "dense + rerank ms-marco-MiniLM-L-6-v2 depth=10",
+      "recall@5": 0.3809,
+      "recall@10": 0.4504,
+      "recall@100": 0.6817,
+      "ndcg@10": 0.3829,
+      "mrr@10": 0.4598,
+      "ndcg@10 diff vs selected (95% CI)": {
+        "diff": -0.0076,
+        "ci": [
+          -0.0195,
+          0.0043
+        ]
+      }
+    }
+  },
+  "timing_ms_per_query": {
+    "bm25_ms": 0.27,
+    "dense_ms (batched query embedding + search)": 10.78
+  },
+  "stage_ms_per_query (after first stage)": {
+    "bm25": 0.0,
+    "dense": 0.0,
+    "hybrid (best on dev)": 0.07,
+    "best rerank setup on dev": 53.08
+  }
+}

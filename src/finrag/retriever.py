@@ -7,6 +7,7 @@ the FiQA dev split. The test split was only used once, for the final numbers.
 """
 
 import json
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -52,15 +53,33 @@ class Retriever:
         return [self.doc_ids[i] for i in top_k(self.dense.scores(query), k)]
 
     def search(self, query: str, k: int = 10) -> list[str]:
+        return self.trace(query, k)["ranked"]
+
+    def trace(self, query: str, k: int = 10) -> dict:
+        """Like search, but also returns each first-stage list and the time each stage took.
+
+        The web page uses this to show where every result came from.
+        """
         c = self.config
-        if c.first == "bm25":
-            ranked = self._bm25(query, c.first_stage_k)
-        elif c.first == "dense":
-            ranked = self._dense(query, c.first_stage_k)
+        lists: dict[str, list[str]] = {}
+        ms: dict[str, float] = {}
+        if self.bm25 is not None:
+            t = time.perf_counter()
+            lists["bm25"] = self._bm25(query, c.first_stage_k)
+            ms["bm25"] = (time.perf_counter() - t) * 1000
+        if self.dense is not None:
+            t = time.perf_counter()
+            lists["dense"] = self._dense(query, c.first_stage_k)
+            ms["dense"] = (time.perf_counter() - t) * 1000
+        if c.first == "hybrid":
+            t = time.perf_counter()
+            ranked = rrf([lists["bm25"], lists["dense"]], k=c.rrf_k, weights=[c.bm25_weight, 1.0])
+            ms["fusion"] = (time.perf_counter() - t) * 1000
         else:
-            ranked = rrf([self._bm25(query, c.first_stage_k), self._dense(query, c.first_stage_k)],
-                         k=c.rrf_k, weights=[c.bm25_weight, 1.0])
+            ranked = lists[c.first]
         if self.reranker is not None:
+            t = time.perf_counter()
             head = ranked[: c.depth]
             ranked = self.reranker.rerank(query, head, [self.id_to_text[d] for d in head]) + ranked[c.depth :]
-        return ranked[:k]
+            ms["rerank"] = (time.perf_counter() - t) * 1000
+        return {"ranked": ranked[:k], "lists": lists, "ms": {s: round(v, 2) for s, v in ms.items()}}

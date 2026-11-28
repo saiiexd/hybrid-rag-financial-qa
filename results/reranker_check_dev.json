@@ -1,0 +1,20 @@
+{
+  "split": "dev",
+  "queries": 500,
+  "protocol": "rerank BM25 top 100 with cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "bm25": {
+    "recall@5": 0.2542,
+    "recall@10": 0.3098,
+    "recall@100": 0.5208,
+    "ndcg@10": 0.2599,
+    "mrr@10": 0.3199
+  },
+  "bm25 + rerank": {
+    "recall@5": 0.3595,
+    "recall@10": 0.4136,
+    "recall@100": 0.5208,
+    "ndcg@10": 0.3581,
+    "mrr@10": 0.4404
+  },
+  "pairs_per_second": 242.7
+}

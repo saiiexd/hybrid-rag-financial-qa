@@ -1,0 +1,2393 @@
+{
+  "summary": {
+    "questions": 100,
+    "sample_seed": 0,
+    "context_k": 5,
+    "generator": "qwen3:4b-instruct",
+    "retrieval": "hybrid (best on dev)",
+    "context_hit": {
+      "rate": 0.61,
+      "n": 100
+    },
+    "abstained": {
+      "rate": 0.13,
+      "n": 100
+    },
+    "cited (answered)": {
+      "rate": 1.0,
+      "n": 87
+    },
+    "invalid_cite (answered)": {
+      "rate": 0.0,
+      "n": 87
+    },
+    "relevant_cited (answered)": {
+      "rate": 0.586,
+      "n": 87
+    },
+    "relevant_cited (answered, relevant doc in context)": {
+      "rate": 0.927,
+      "n": 55
+    },
+    "abstained (no relevant doc in context)": {
+      "rate": 0.179,
+      "n": 39
+    },
+    "abstained (relevant doc in context)": {
+      "rate": 0.098,
+      "n": 61
+    },
+    "latency_s": {
+      "p50": 3.21,
+      "p95": 4.0
+    },
+    "faithfulness (judge, answered)": {
+      "judge": "qwen3:4b-instruct",
+      "n": 87,
+      "SUPPORTED": 83,
+      "PARTIAL": 4,
+      "UNSUPPORTED": 0,
+      "UNPARSEABLE": 0
+    }
+  },
+  "rows": [
+    {
+      "qid": "6009",
+      "question": "Why can low volume move a stock price drastically?",
+      "answer": "Low volume can move a stock price drastically because with few shares traded, each transaction significantly impacts supply and demand, leading to large price changes [D1][D3]. When volume is low, there are fewer buyers and sellers, so a single trade can shift the market price quickly [D4]. This lack of liquidity means that after a trade, there may be no new buyers or sellers near the last price, causing a large spread between bid and ask prices [D3]. As a result, the price can fluctuate greatly with minimal trading activity [D4]. In illiquid stocks, even small trades can cause large spreads and price swings [D3].",
+      "context_ids": [
+        "541730",
+        "10017",
+        "407759",
+        "42347",
+        "115134"
+      ],
+      "cited_ids": [
+        "541730",
+        "407759",
+        "42347"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 6.0,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "6713",
+      "question": "Will my father still be eligible for SNAP if I claim him as my dependent?",
+      "answer": "I don't know based on the provided documents.",
+      "context_ids": [
+        "147853",
+        "692",
+        "192120",
+        "295562",
+        "106735"
+      ],
+      "cited_ids": [],
+      "context_hit": true,
+      "cited": false,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": true,
+      "seconds": 0.65
+    },
+    {
+      "qid": "744",
+      "question": "What options are available for a home loan with poor credit but a good rental history?",
+      "answer": "One option is an FHA loan, which has a minimum credit score of 580 and can sometimes accept lower scores, and it considers rental history as part of a non-traditional credit report [D1][D2]. Another option is a rent-to-own agreement with a landlord, which allows someone to transition into homeownership without needing a traditional credit score [D5]. Additionally, some mortgage brokers specialize in high-risk or no-credit customers, though they charge higher fees and interest rates [D2]. While traditional lenders may be hesitant, a good rental history can offset poor credit, especially when combined with consistent payments [D1]. However, a USDA loan is unlikely due to insufficient debt/income ratio and lack of qualifying credit history, even with a down payment [D4].",
+      "context_ids": [
+        "310790",
+        "47441",
+        "415425",
+        "592780",
+        "490443"
+      ],
+      "cited_ids": [
+        "310790",
+        "47441",
+        "490443",
+        "592780"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.61,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "4233",
+      "question": "Are personal finance / money management classes taught in high school, anywhere?",
+      "answer": "Yes, personal finance/money management classes are taught in high school anywhere. Staples High School in Westport, Connecticut offers such a class for the 2011-2012 school year [D1]. A high school in Ann Arbor, MI had a civics class that included basics of money management [D2]. A private high school in Houston, Texas offered a half-semester personal finance class, though it was optional [D3].",
+      "context_ids": [
+        "590836",
+        "187129",
+        "16270",
+        "154886",
+        "348225"
+      ],
+      "cited_ids": [
+        "590836",
+        "187129",
+        "16270"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 2.02,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "8072",
+      "question": "What does it mean \u201csell on ask\u201d , \u201csell on bid\u201d in stocks?",
+      "answer": "\u201cSell on ask\u201d means selling a stock at the ask price, which is the price at which sellers are willing to sell, but this price may not reflect the actual price you receive when selling because the market price is determined by the bid-ask spread. \u201cSell on bid\u201d means selling at the bid price, which is the price buyers are willing to pay, and this is typically lower than the ask price. According to D1, \u201cselling on ask\u201d refers to using the stock price near the ask price to decide when to sell, which may result in receiving less than expected when the stock price drops to the bid price. D5 clarifies that when you sell stock, you receive the bid price, not the ask price. [D1][D5]",
+      "context_ids": [
+        "31465",
+        "580364",
+        "412223",
+        "351518",
+        "503075"
+      ],
+      "cited_ids": [
+        "31465",
+        "503075"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.61,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "7633",
+      "question": "Can a trade happen \u201cin between\u201d the bid and ask price?",
+      "answer": "Yes, a trade can happen \u201cin between\u201d the bid and ask price, as an order placed in between the current best bid and ask can establish a new price level, and a trade occurs when a buyer's bid meets a seller's ask [D1][D3]. However, the actual execution price is determined by the bid-ask spread, and trades only happen when a bid and ask match [D4][D5]. The idea that a trade can occur \"in between\" is more accurate when considering the time dimension and the placement of orders that move the bid or ask prices [D1]. For a trade to happen, both a bid and an ask must meet, and the price at which it occurs is the matching price, not necessarily in between the current bid and ask [D4][D5].",
+      "context_ids": [
+        "494727",
+        "402482",
+        "353396",
+        "284235",
+        "137175"
+      ],
+      "cited_ids": [
+        "494727",
+        "353396",
+        "284235",
+        "137175"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.82,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "6467",
+      "question": "Advice on strategy for when to sell",
+      "answer": "Don't sell when stocks have already fallen due to a market panic [D1]. Sell only when you would happily go short the stock, meaning you are truly confident it will go down [D5]. Rebalance your portfolio periodically, such as every 13 months, rather than reacting to price drops [D4]. Avoid speculative strategies like \"sell high, buy low\" as they often result in selling low and buying high [D4]. If you need to cash out, do so when you need the money; otherwise, follow a consistent strategy that aligns with your long-term goals [D4][D3].",
+      "context_ids": [
+        "88813",
+        "109455",
+        "130941",
+        "16175",
+        "368348"
+      ],
+      "cited_ids": [
+        "88813",
+        "368348",
+        "16175",
+        "130941"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.0,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "4845",
+      "question": "What is the difference between fund and portfolio?",
+      "answer": "A \"fund\" is a collection of financial products, such as stocks or bonds, bundled together and sold as a single investment, offering diversification and ease of access [D1][D2][D3]. A \"portfolio\" refers to an individual's overall package of investments, including various assets like bonds, stocks, funds, and real estate, and reflects how all investments work together to manage risk [D1]. While a fund is a type of portfolio, a portfolio is a broader term that encompasses multiple funds and assets [D1][D2]. A fund is a portfolio that is sold to investors, meaning it is a pre-packaged, managed collection of assets [D1][D2]. A portfolio, in contrast, is a personal collection of investments that an individual manages and adjusts based on their financial goals and risk tolerance [D3].",
+      "context_ids": [
+        "40424",
+        "339928",
+        "469141",
+        "106665",
+        "264237"
+      ],
+      "cited_ids": [
+        "40424",
+        "339928",
+        "469141"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.93,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "7512",
+      "question": "understanding the process/payment of short sale dividends",
+      "answer": "When shares are lent for a short sale, the buyer of the shares (the long position) receives the dividend, but if the shares are lent out, the dividend goes to the short seller, who then pays the broker, who pays it to the original owner. This results in a \"substitute payment in lieu of dividends\" reported on Form 1099-MISC, taxed as regular income rather than qualified dividends [D2][D4]. Qualified dividend treatment is not available for these substitute payments, even if the original dividend was qualified [D4]. The short seller effectively pays the dividend out of their pocket, which may lead to double dividend exposure, though only one share exists [D1][D4]. Brokers may provide a gross-up payment to compensate for the extra tax burden [D4].",
+      "context_ids": [
+        "188531",
+        "480949",
+        "13631",
+        "202985",
+        "487329"
+      ],
+      "cited_ids": [
+        "480949",
+        "202985",
+        "188531"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.75,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "5534",
+      "question": "How does \u201ctaking over payments\u201d work?",
+      "answer": "\u201cTaking over payments\u201d works by transferring an existing mortgage and its terms from the current owner to a buyer, who then assumes responsibility for the loan payments, as explained in the context of an assumable mortgage [D2]. This allows the buyer to avoid obtaining a new mortgage by taking over the previous owner's remaining debt [D2]. The buyer becomes responsible for making payments under the original mortgage terms [D2]. This concept originated from common mortgage practices where buyers could assume the mortgage obligations of the seller [D2].",
+      "context_ids": [
+        "530635",
+        "421136",
+        "434320",
+        "120554",
+        "385746"
+      ],
+      "cited_ids": [
+        "421136"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 2.35,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "9737",
+      "question": "Long(100%)-Short(-100%) investment explanation",
+      "answer": "Long(100%)-Short(-100%) means you are fully long in one asset and fully short in another, resulting in a net position of zero. This strategy does not generate any gain or loss in value because the long and short positions cancel each other out. As explained in D2, if the long and short positions are for the same asset, the net position is always 0%. D3 illustrates that in both price scenarios, the investor ends up with no net gain and only bears interest costs. [D2][D3]",
+      "context_ids": [
+        "245082",
+        "419897",
+        "240215",
+        "238474",
+        "501984"
+      ],
+      "cited_ids": [
+        "419897",
+        "240215"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 2.73,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "3625",
+      "question": "What should I do with my paper financial documents?",
+      "answer": "You can keep paper financial documents in a physical folder system, such as using a H\u00e4ngeregistratur or Aktenordner, to organize and store statements for easy access and review [D4]. You can also scan documents and store them electronically, especially if they are accurate and accessible during audits [D5][D1]. If you prefer a backup, keeping years of paper statements provides a reliable, credible record in case of disputes or legal issues [D2]. For organization, you don\u2019t need to go to extreme lengths\u2014minimal sorting may suffice, especially if digital search functions reduce the need for meticulous filing [D3]. Ultimately, choose a system that feels comfortable and allows effective use [D5].",
+      "context_ids": [
+        "500751",
+        "380263",
+        "569812",
+        "344236",
+        "509617"
+      ],
+      "cited_ids": [
+        "344236",
+        "509617",
+        "500751",
+        "380263",
+        "569812"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.27,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "7992",
+      "question": "What type of pension should I get?",
+      "answer": "You should consider a final salary / defined benefit pension if available, as it is less risky for the employee and protected against inflation [D1][D5]. If your employer offers a defined contribution scheme with matching contributions, join it and contribute at least up to the maximum match to secure free money [D5]. If you have a choice, a money purchase scheme may be better as it puts the responsibility on you to grow your pot through investments [D1]. For long-term growth, consider a SIPP (Self Invested Pension Plan) which offers tax advantages and allows you to control your investments [D2][D4].",
+      "context_ids": [
+        "132601",
+        "144114",
+        "569066",
+        "233394",
+        "559654"
+      ],
+      "cited_ids": [
+        "132601",
+        "559654",
+        "144114",
+        "233394"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.03,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "2460",
+      "question": "What are the consequences of not respecting a notice period when leaving a job?",
+      "answer": "If you violate your notice requirement, the employer can sue you for lost revenues and other damages for that time period [D3]. In some cases, you could be sued for provable losses, minus the savings from not having to pay you, especially if the resignation is not handled properly [D1]. The employer may also attempt to avoid costs by terminating you on your notice day, which could result in loss of insurance and FSA benefits [D2]. While the employer may not legally have a right to punish you, failing to give proper notice can lead to negative consequences such as strained relationships and potential legal claims [D4][D5]. In at-will states, while there's no legal wrongdoing, the action is considered morally questionable and may harm future job prospects [D2].",
+      "context_ids": [
+        "584337",
+        "410459",
+        "530037",
+        "549180",
+        "526534"
+      ],
+      "cited_ids": [
+        "530037",
+        "584337",
+        "410459",
+        "549180",
+        "526534"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.57,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "4539",
+      "question": "How should I save money if the real interest rate (after inflation) is negative?",
+      "answer": "If the real interest rate is negative, saving money in bank accounts or fixed-income securities will result in a loss of purchasing power due to inflation [D1][D3][D4]. You will be able to buy less in the future than you can today, even if you earn a nominal return [D3]. Investing in risky securities like stocks or mutual funds may offer returns that beat inflation, but they also carry the risk of significant losses [D3]. A real investment, such as real estate or a rental property, could be a reasonable alternative, though it involves risk and effort [D3]. If you are risk-averse, consider stable dividend-paying funds like PFF, though they still carry market risk and require diversification [D5].",
+      "context_ids": [
+        "32744",
+        "203926",
+        "449745",
+        "42475",
+        "277548"
+      ],
+      "cited_ids": [
+        "32744",
+        "449745",
+        "42475",
+        "277548"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.69,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "2465",
+      "question": "Can capital expenses for volunteer purposes be deducted from income?",
+      "answer": "No, capital expenses for volunteer purposes cannot be deducted from income because the value of time or services, including unpaid volunteer work, is not deductible [D4][D1]. You can only deduct actual costs incurred, and volunteer work does not involve such costs [D1][D4]. If the work is specifically for an organization, the value of your time is not deductible [D4]. Therefore, no deduction is allowed for volunteer-related capital expenses.",
+      "context_ids": [
+        "510716",
+        "82199",
+        "187227",
+        "37382",
+        "18889"
+      ],
+      "cited_ids": [
+        "37382",
+        "510716"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 2.24,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "1824",
+      "question": "Is there a way to open a U.S. bank account for my LLC remotely?",
+      "answer": "I don't know based on the provided documents.",
+      "context_ids": [
+        "195207",
+        "547301",
+        "391463",
+        "43217",
+        "364378"
+      ],
+      "cited_ids": [],
+      "context_hit": false,
+      "cited": false,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": true,
+      "seconds": 0.73
+    },
+    {
+      "qid": "4103",
+      "question": "What causes US Treasury I bond fixed interest to increase?",
+      "answer": "I don't know based on the provided documents.",
+      "context_ids": [
+        "379492",
+        "180958",
+        "256663",
+        "89808",
+        "388391"
+      ],
+      "cited_ids": [],
+      "context_hit": false,
+      "cited": false,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": true,
+      "seconds": 0.8
+    },
+    {
+      "qid": "8544",
+      "question": "Strategies to recover from a bad short-term call options purchase where the underlying dropped instead?",
+      "answer": "You can unwind the position now while there is still some remaining value in the call options to minimize loss [D1]. A synthetic short, combining a long put and a short call, can replicate the payoff and help recover value [D1]. The Stock Repair Strategy, involving buying at-the-money call options and selling out-of-the-money ones, allows recovery if the stock rises moderately between the strike prices [D2]. However, this strategy offers no protection if the stock price falls further, as the options will expire worthless [D2]. Buying a call option with a specific strike price can limit downside risk and allow recovery if the stock rises to that level [D3].",
+      "context_ids": [
+        "214003",
+        "502164",
+        "393418",
+        "105231",
+        "189144"
+      ],
+      "cited_ids": [
+        "214003",
+        "502164",
+        "393418"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.21,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "10246",
+      "question": "Understanding the T + 3 settlement days rule",
+      "answer": "The T+3 settlement rule means that settlement occurs three business days after a trade is executed, during which the buyer pays the seller and the seller transfers ownership of the shares [D5][D4]. This rule applies to cash accounts and affects the availability of funds for trading, as cash postings are not available until after the three-day period [D3][D2]. In a cash account, the funds are not immediately available for further trading until the settlement period ends, and \"Cash available for trading\" reflects the net amount after unsettled trades [D3]. The T+3 rule is primarily an accounting rule and does not prevent day trading, though it limits immediate access to funds [D3]. It does not apply to margin accounts, where trading can occur without waiting for T+3 settlement [D2].",
+      "context_ids": [
+        "273142",
+        "327080",
+        "176717",
+        "370635",
+        "226984"
+      ],
+      "cited_ids": [
+        "226984",
+        "370635",
+        "176717",
+        "327080"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.9,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "2551",
+      "question": "How to find cheaper alternatives to a traditional home telephone line?",
+      "answer": "Use VOIP service providers or web-enabled conference calling services like Skype, UberConference, or Webinar as alternatives to your home phone line [D1][D2]. Determine your calling pattern\u2014how many minutes you call locally, long distance, or internationally\u2014and choose a service based on your needs, such as a pay-per-minute plan for low usage or a flat-rate unlimited plan for high usage [D2]. Look for discounts through associations, schools, work, or memberships like insurance or AAA [D3]. Avoid long-term contracts initially and only commit if the total cost over time is lower [D3]. Consider services like VoIP.ms, which offer very low monthly fees and allow free calling to family members worldwide [D4].",
+      "context_ids": [
+        "143100",
+        "450742",
+        "413832",
+        "112904",
+        "229249"
+      ],
+      "cited_ids": [
+        "143100",
+        "450742",
+        "413832",
+        "112904"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.55,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "4955",
+      "question": "How to calculate the value of a bond that is priced to yield X%",
+      "answer": "To calculate the value of a bond priced to yield X%, discount all future cash flows (coupon payments and face value at maturity) at the yield X% using the present value formula [D1][D5]. The bond's value is the sum of the present value of its coupon payments (treated as an annuity) and the present value of its face value at maturity [D5]. This is equivalent to the present value of expected future cash flows [D1]. If the yield increases, the bond price decreases, and vice versa, due to the inverse relationship between price and yield [D2][D3].",
+      "context_ids": [
+        "152265",
+        "189761",
+        "87398",
+        "142822",
+        "14061"
+      ],
+      "cited_ids": [
+        "152265",
+        "14061",
+        "189761",
+        "87398"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.06,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "1877",
+      "question": "As a Sole Proprietor, will \u201cemployer\u201d Solo 401k contributions count towards gross income?",
+      "answer": "No, as a sole proprietor, \"employer\" Solo 401k contributions will not count towards gross income. This is because, for a sole proprietorship, contributions to a Solo 401k are deducted from gross income, and thus they do not reduce gross income as defined by the IRS. [D1]",
+      "context_ids": [
+        "178697",
+        "181652",
+        "590310",
+        "396968",
+        "191993"
+      ],
+      "cited_ids": [
+        "178697"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 1.9,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "1297",
+      "question": "Why aren't there solutions for electronic itemized receipt for retail in-store purchases?",
+      "answer": "There aren't widespread solutions for electronic itemized receipts because retailers do not consistently send itemized data to consumers, as the data required for itemization is not standardized or reliably available [D3]. Credit card companies do not receive itemized lists of purchases; they only receive transaction amounts and descriptions, which are often insufficient to identify individual items [D3][D4]. Retailers may resist sharing such data because they value long receipts for marketing and reward programs, and they may not see equal value in a shorter, electronic version [D2]. Additionally, technical limitations and lack of standardization make it difficult for software to reliably extract and parse receipt data from diverse formats [D5].",
+      "context_ids": [
+        "171761",
+        "307490",
+        "46658",
+        "433993",
+        "270540"
+      ],
+      "cited_ids": [
+        "46658",
+        "433993",
+        "307490",
+        "270540"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.22,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "5172",
+      "question": "does interest payment on loan stay the same if I pay early",
+      "answer": "No, interest payment on a loan does not stay the same if you pay early; the total interest paid over the life of the loan decreases because you pay off the principal sooner, reducing the amount of interest accrued over time [D1]. Interest is calculated based on the remaining principal balance, so as you pay down the principal, the interest decreases [D1]. If you pay early, you avoid paying interest on the remaining balance for the remaining term of the loan [D1]. However, if the loan has an early payment penalty or is structured to penalize early repayment, that may affect the total cost, though it does not change the interest calculation itself [D3]. In practice, for standard mortgages, early payments do not result in extra interest, as the amortization schedule reflects the actual interest due [D5].",
+      "context_ids": [
+        "503723",
+        "188672",
+        "390642",
+        "38786",
+        "215393"
+      ],
+      "cited_ids": [
+        "503723",
+        "390642",
+        "215393"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.76,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "7456",
+      "question": "What is market order's relation to bid ask spread?",
+      "answer": "A market order is executed at the best available bid or ask price in the market, which is determined by the bid/ask spread. The price at which a market order is filled is set by the current bid/ask spread, not by the current market price. When a market order is placed, it is matched with the best available opposite-side order, which occurs within the bid/ask spread. The bid/ask spread defines the range of prices within which trades are executed, so a market order will always be filled at a price within this spread. However, the specific price is determined by the current market depth and liquidity, not by the current market price [D4][D3].",
+      "context_ids": [
+        "558566",
+        "65147",
+        "281844",
+        "353396",
+        "343558"
+      ],
+      "cited_ids": [
+        "353396",
+        "281844"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.28,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "9275",
+      "question": "Do I have to pay a capital gains tax if I rebuy the same stock within 30 days?",
+      "answer": "No, you do not pay capital gains tax if you rebuy the same stock within 30 days, because the capital loss is disallowed under the wash sale rule, and you must add the loss to your basis in the stock, not recognize it as a loss [D1][D3]. The tax is only triggered when you sell a stock and realize a gain [D2][D4]. If you rebuy within 30 days, the loss is not recognized, and you are subject to the wash sale rules, which affect your basis, not the tax on gains [D1][D3]. You only pay capital gains tax when you sell a stock and realize a profit [D2][D4]. The timing of the rebuy does not trigger capital gains tax itself [D1][D3].",
+      "context_ids": [
+        "23217",
+        "537916",
+        "407602",
+        "448659",
+        "343219"
+      ],
+      "cited_ids": [
+        "23217",
+        "407602",
+        "537916",
+        "448659"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.82,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "1915",
+      "question": "Should I pay a company who failed to collect VAT from me over 6 months ago?",
+      "answer": "You should not pay the company if they failed to collect VAT from you over six months ago, because VAT is a tax owed to the government, not the company, and the company is not legally entitled to collect it months after the sale. The responsibility to pay VAT lies with the buyer, and if it was not collected at the time of sale, it is a failure on the part of the company to comply with tax law. You are not obligated to pay it now, and there is no legal basis for the company to demand it after such a long period. [D1][D4]",
+      "context_ids": [
+        "318266",
+        "378060",
+        "506766",
+        "433801",
+        "381830"
+      ],
+      "cited_ids": [
+        "318266",
+        "433801"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.08,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "5464",
+      "question": "Resources on Buying Rental Properties",
+      "answer": "There are good websites on this subject that can provide information on buying rental properties [D3]. Using a reputable letting agent, especially for your first tenant, can help avoid common pitfalls [D3]. You should also know the area you are investing in, including rent and vacancy rates, to make informed decisions [D2]. Resources on buying rental properties include understanding local regulations, which vary by region [D3]. I don't know based on the provided documents.",
+      "context_ids": [
+        "475192",
+        "422331",
+        "573552",
+        "26339",
+        "19837"
+      ],
+      "cited_ids": [
+        "573552",
+        "422331"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 2.21,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "6875",
+      "question": "Where to find free Thailand stock recommendations and research?",
+      "answer": "I don't know based on the provided documents.",
+      "context_ids": [
+        "352557",
+        "472062",
+        "79337",
+        "110733",
+        "536194"
+      ],
+      "cited_ids": [],
+      "context_hit": false,
+      "cited": false,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": true,
+      "seconds": 0.58
+    },
+    {
+      "qid": "5030",
+      "question": "Why pay for end-of-day historical prices?",
+      "answer": "I don't know based on the provided documents.",
+      "context_ids": [
+        "227192",
+        "13511",
+        "560108",
+        "295344",
+        "532113"
+      ],
+      "cited_ids": [],
+      "context_hit": false,
+      "cited": false,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": true,
+      "seconds": 0.62
+    },
+    {
+      "qid": "3453",
+      "question": "How does spot-futures arbitrage work in the gold market?",
+      "answer": "Spot-futures arbitrage in the gold market works by exploiting the price difference between the spot price of gold and the price of a futures contract on gold. Traders buy gold at the spot price and simultaneously sell a futures contract on gold at a higher price, profiting from the difference if the futures price remains above the spot price. This arbitrage is possible when the futures price is significantly higher than the spot price, indicating a market in contango. However, the spread between the spot and futures prices may be influenced by storage costs and market conditions, and arbitrageurs must account for bid-ask spreads and transaction costs. [D1][D2][D3]",
+      "context_ids": [
+        "587111",
+        "48691",
+        "233635",
+        "414088",
+        "340815"
+      ],
+      "cited_ids": [
+        "587111",
+        "48691",
+        "233635"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.43,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "9088",
+      "question": "Brokerage account for charity",
+      "answer": "You can use a charitable gift fund such as those offered by Schwab or Fidelity to donate shares to charity, allowing you to take the present value as a deduction [D2]. A CAF (Charities Aid Foundation) Individual Charity Account is another option that lets you donate to charities anonymously while benefiting from Gift Aid [D1][D5]. These accounts are available in the UK and can even be used to donate to overseas charities if the donation is at least \u00a3250 [D5]. For U.S. residents, a charitable gift fund through brokerage firms like Schwab or Fidelity provides a structured way to donate stock or funds to charity [D2].",
+      "context_ids": [
+        "329849",
+        "581127",
+        "345091",
+        "216441",
+        "326167"
+      ],
+      "cited_ids": [
+        "581127",
+        "329849",
+        "326167"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.09,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "10845",
+      "question": "Rationale behind using 12, 26 and 9 to calculate MACD",
+      "answer": "I don't know based on the provided documents.",
+      "context_ids": [
+        "191588",
+        "67229",
+        "46511",
+        "492022",
+        "459979"
+      ],
+      "cited_ids": [],
+      "context_hit": true,
+      "cited": false,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": true,
+      "seconds": 0.69
+    },
+    {
+      "qid": "7017",
+      "question": "Basic Algorithmic Trading Strategy",
+      "answer": "I don't know based on the provided documents.",
+      "context_ids": [
+        "446629",
+        "514562",
+        "301849",
+        "216588",
+        "36723"
+      ],
+      "cited_ids": [],
+      "context_hit": false,
+      "cited": false,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": true,
+      "seconds": 0.59
+    },
+    {
+      "qid": "8296",
+      "question": "Can the beta of a stock be used as a lagging indicator for the stock w.r.t the market",
+      "answer": "No, the beta of a stock is not a lagging indicator for the stock with respect to the market. Beta measures the average size of a stock's move relative to the market at the same time, not a delayed response. It reflects contemporaneous movement, not a lag in time. While a stock might appear to \"lag\" behind the market in magnitude, this is not a lag in time but a difference in sensitivity. The concept of using a lagged market price to calculate beta is not the standard or commonly used definition of beta and tends to be unstable and hard to trade on [D1].",
+      "context_ids": [
+        "78675",
+        "471611",
+        "220327",
+        "79415",
+        "335981"
+      ],
+      "cited_ids": [
+        "78675"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 2.78,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "4265",
+      "question": "Does it make any sense to directly contribute to reducing the US national debt?",
+      "answer": "No, it makes no sense to directly contribute to reducing the US national debt because the national debt is not money owed to external parties but rather to itself, and reducing it does not provide significant benefits in terms of crisis risk or economic stability [D1][D3]. For countries with ample fiscal space, like the U.S., living with the debt\u2014allowing it to decline organically through economic growth\u2014is more effective than deliberate budget surpluses [D3]. The primary concern should be addressing future entitlement costs, not reducing debt directly [D4]. Therefore, efforts to reduce the debt are not justified as a priority [D3][D4].",
+      "context_ids": [
+        "157553",
+        "392163",
+        "284902",
+        "140947",
+        "333443"
+      ],
+      "cited_ids": [
+        "157553",
+        "284902",
+        "140947"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.23,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "957",
+      "question": "How can I withdraw money from my LLC?",
+      "answer": "You can withdraw money from your LLC by writing yourself a check from the business account or moving money between your personal and business accounts, as long as there is no commingling of personal and business finances [D1]. The withdrawal is either as a distribution or a guaranteed payment, and there is no tax consequence, though legal consequences may arise if personal and business finances are mixed [D1][D3]. For a single-member LLC, the IRS treats it as a \"disregarded entity,\" meaning the LLC's financials are folded into your personal tax return, so the method of withdrawal is not restricted by the IRS [D3]. However, you must ensure your books are in order and that your operating agreement empowers such withdrawals [D2][D4].",
+      "context_ids": [
+        "446870",
+        "101748",
+        "540334",
+        "1873",
+        "4783"
+      ],
+      "cited_ids": [
+        "446870",
+        "540334",
+        "101748",
+        "1873"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.52,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "8970",
+      "question": "What's the difference, if any, between stock appreciation and compound interest?",
+      "answer": "The difference between stock appreciation and compound interest is that compound interest involves a guaranteed, fixed rate of return on a principal balance, with interest added to the balance each period, while stock appreciation depends on unpredictable, variable performance of the stock, with no guarantee of growth or even a loss in value [D3][D1]. Stock appreciation compounds in the sense that gains from one period increase the base for future gains, similar to compound interest, but it lacks the fixed, predictable structure of interest-bearing accounts [D4][D5]. Unlike compound interest, stock returns are not guaranteed and depend on company performance and market conditions [D3]. While both involve growth that builds on previous values, stock appreciation does not involve a contractual interest rate, making it fundamentally different in terms of predictability and assurance [D1][D3].",
+      "context_ids": [
+        "595298",
+        "187583",
+        "96121",
+        "210939",
+        "424679"
+      ],
+      "cited_ids": [
+        "96121",
+        "595298",
+        "210939",
+        "424679"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.97,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "109",
+      "question": "How to account for money earned and spent prior to establishing business bank accounts?",
+      "answer": "Because the money was not transferred through a dedicated business bank account, it cannot be recorded as checks and deposits in accounting software like QuickBooks. Instead, journal entries should be used to record income and expenses. For income, debit the capital or loan account and credit the income account. For expenses, debit the appropriate expense account and credit the capital or loan account. These transactions should be classified according to their origination, such as whether the money was taken personally or contributed as capital [D1]. Money moved in and out of the business at will should be tracked with a Capital Contributions account for all deposits and a Capital Distributions account (or a single account) for withdrawals [D3].",
+      "context_ids": [
+        "73427",
+        "83346",
+        "71569",
+        "308938",
+        "492178"
+      ],
+      "cited_ids": [
+        "73427",
+        "71569"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.31,
+      "faithfulness": "PARTIAL"
+    },
+    {
+      "qid": "1815",
+      "question": "Rules for SEP contributions in an LLC?",
+      "answer": "Almost any type of business, including an LLC, is eligible to establish a SEP-IRA [D1]. Contributions to a SEP are limited to 25% of compensation or $49,000 for 2011 and $50,000 for 2012, whichever is less [D1]. For self-employed individuals, the limit is 20% of compensation [D1][D4]. The total contributions across all defined contribution plans, including a SEP, are capped at the lesser of $53,000 or 100% of the participant's compensation, and contributions must be added together [D5]. If a solo 401(k) is maintained, it may dominate the SEP-IRA in terms of contributions, and profit-sharing limits aggregate across both plans [D4].",
+      "context_ids": [
+        "446928",
+        "280021",
+        "590310",
+        "104934",
+        "258440"
+      ],
+      "cited_ids": [
+        "446928",
+        "104934",
+        "258440"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 4.0,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "6262",
+      "question": "Help required on estimating SSA benefit amounts",
+      "answer": "To estimate your Social Security benefit amount, you should visit the Social Security Administration's webpage for your Social Security estimate, which replaces the yearly mail estimates and shows your contributions and projected retirement benefits [D1]. The benefit amount is calculated based on your average indexed monthly earnings (AIME), using a formula that applies different percentages to earnings above certain thresholds [D2]. You can find the current wage indexing values on the Social Security Administration's site to help calculate your projected AIME [D2]. For a more accurate estimate, you\u2019ll need to project future indexing values based on assumed inflation rates [D2].",
+      "context_ids": [
+        "390877",
+        "34538",
+        "118707",
+        "302049",
+        "370472"
+      ],
+      "cited_ids": [
+        "390877",
+        "34538"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 2.99,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "15",
+      "question": "Can I send a money order from USPS as a business?",
+      "answer": "Yes, you can send a money order from USPS as a business. You can fill in your business name and address in the \"From\" section of the money order [D3]. The USPS accepts cash for COD deliveries, and money orders can be processed through their system [D1][D2]. You will need to provide an envelope and a stamp if mailing it [D3]. Since there is no bank record of the payment, you should keep the stub of the money order and possibly ask the recipient for a receipt [D3].",
+      "context_ids": [
+        "420483",
+        "224000",
+        "325273",
+        "373905",
+        "233145"
+      ],
+      "cited_ids": [
+        "325273",
+        "420483",
+        "224000"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 2.41,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "7758",
+      "question": "Bid/ask spreads for index funds",
+      "answer": "Bid/ask spreads do not exist for open-end mutual funds because they are priced once per day and transactions use that single price [D4]. Index funds that are open-end mutual funds have no bid/ask spread, unlike exchange-traded funds (ETFs), which do have a bid/ask spread [D4][D5]. If an index fund is an ETF, it will have a bid/ask spread, as ETFs are traded on exchanges and involve buying and selling at different prices [D5]. However, for long-term investing, mutual funds eliminate bid/ask spread costs, making them cheaper than ETFs in that regard [D5][D4]. The structure of the fund determines whether a bid/ask spread exists, with open-end mutual funds lacking such spreads [D4].",
+      "context_ids": [
+        "104652",
+        "43432",
+        "79766",
+        "574327",
+        "480315"
+      ],
+      "cited_ids": [
+        "574327",
+        "480315"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.59,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "5196",
+      "question": "I might use a credit card convenience check. What should I consider?",
+      "answer": "You should consider that using a credit card for purchases and then paying it off immediately can reduce interest and maintain financial discipline [D2]. It also provides convenience for online shopping and access to services that require card information [D1][D5]. However, credit cards can influence spending habits and may lead to overspending, so it's important to use them with self-discipline and caution [D1][D3]. Closing a credit card and paying cash for most purchases may be a better long-term strategy to avoid debt and spending patterns that aren't aligned with your financial goals [D3]. Consider whether the convenience of a credit card outweighs the potential for increased spending or interest.",
+      "context_ids": [
+        "351664",
+        "289483",
+        "407547",
+        "302823",
+        "113110"
+      ],
+      "cited_ids": [
+        "289483",
+        "351664",
+        "113110",
+        "407547"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.19,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "4019",
+      "question": "How and Should I Invest (As a college 18 year old with minimal living expenses)?",
+      "answer": "Start by building an emergency fund of at least $1,000 and saving for college, as college is your next likely step [D2]. Invest in yourself by prioritizing education and opportunities that grow your skills, rather than putting money into stocks or other investments early [D3][D1]. Focus on low-interest credit to build your credit rating, which can save hundreds of thousands later when buying a house [D2]. If investing, start with solid, dividend-paying stocks or ETFs that have a history of consistent dividend growth, and only invest what you can afford to lose [D2][D4].",
+      "context_ids": [
+        "332938",
+        "85977",
+        "386211",
+        "237189",
+        "55841"
+      ],
+      "cited_ids": [
+        "85977",
+        "386211",
+        "332938",
+        "237189"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.1,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "5090",
+      "question": "Should I take a student loan to pursue my undergraduate studies in France?",
+      "answer": "If you are pursuing undergraduate studies in France, you may not need a student loan, as France typically provides government-sponsored stipends for students participating in programs like Erasmus, which can cover living and study expenses. However, based on the passage, one student in France received a stipend only after four months of returning, indicating delays in disbursement. There is no direct advice in the passages about taking student loans for undergraduate studies in France. [D2][D4]",
+      "context_ids": [
+        "246286",
+        "21913",
+        "287507",
+        "217831",
+        "583040"
+      ],
+      "cited_ids": [
+        "21913",
+        "217831"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 2.45,
+      "faithfulness": "PARTIAL"
+    },
+    {
+      "qid": "988",
+      "question": "Where should I invest my savings?",
+      "answer": "If you don't want to take any risk and want your money to be liquid, invest in an insured bank deposit such as a high interest savings account [D1]. For a conservative approach with lower risk and better returns than a savings account, consider low-cost index funds that mirror the stock market [D2]. If you need the money in the short term, safe options include savings accounts, CDs, or money market funds [D3]. However, low risk usually comes with lower returns, and higher returns involve more risk, which may include losing capital [D4]. You should consider your time horizon and risk tolerance when choosing an investment [D4].",
+      "context_ids": [
+        "2393",
+        "501384",
+        "266239",
+        "280204",
+        "41356"
+      ],
+      "cited_ids": [
+        "2393",
+        "501384",
+        "266239",
+        "280204"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 2.94,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "3149",
+      "question": "Tips for insurance coverage for one-man-teams",
+      "answer": "I don't know based on the provided documents.",
+      "context_ids": [
+        "58741",
+        "457034",
+        "282814",
+        "447576",
+        "262597"
+      ],
+      "cited_ids": [],
+      "context_hit": false,
+      "cited": false,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": true,
+      "seconds": 0.89
+    },
+    {
+      "qid": "9403",
+      "question": "Abundance of Cash - What should I do?",
+      "answer": "If you have a sizable amount of cash, you should consider how to allocate it wisely, especially if you've postponed needs due to financial insecurity [D1]. Keep a portion of your cash as an emergency fund, ideally around $1,000 or a month's income, to cover unexpected events like bad weather, car breakdowns, or urgent needs like school supplies for children [D5][D2]. Avoid letting cash sit idle; instead, re-invest it in your business or long-term opportunities to generate higher returns [D3]. However, if you lack financial security, having too much cash may lead to poor decision-making, so prioritize needs and emergency preparedness [D1][D2].",
+      "context_ids": [
+        "265416",
+        "570632",
+        "273978",
+        "528418",
+        "34480"
+      ],
+      "cited_ids": [
+        "265416",
+        "34480",
+        "570632",
+        "273978"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.3,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "3724",
+      "question": "Should you always max out contributions to your 401k?",
+      "answer": "No, you should not always max out contributions to your 401K, as the employer match may be available without maxing out, and other investment options like IRAs may offer better fees and investment choices [D5]. Additionally, high fees and limited investment options in 401K plans can reduce overall returns [D5]. You should also prioritize paying off high-interest debt and maintaining an emergency fund before maxing out your 401K [D1]. Maxing out may not be optimal for everyone, especially if they have different tax situations or financial priorities [D5].",
+      "context_ids": [
+        "302512",
+        "271233",
+        "497561",
+        "302453",
+        "430931"
+      ],
+      "cited_ids": [
+        "430931",
+        "302512"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 2.97,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "3932",
+      "question": "How do historically low interest rates affect real estate prices?",
+      "answer": "Historically low interest rates are associated with higher real estate prices because lower interest rates make borrowing cheaper, increasing demand for real estate. This relationship is supported by the inverse correlation between mortgage rates and housing prices, where lower rates tend to drive prices up. However, this effect is moderated by inflation, as historically high inflation (e.g., over 10% in the 1980s) can reduce the real value of money and offset the impact of low rates. The evidence suggests that while low rates can support rising prices, other factors like supply and economic confidence also play significant roles [D3][D4].",
+      "context_ids": [
+        "72510",
+        "360621",
+        "435740",
+        "503988",
+        "173781"
+      ],
+      "cited_ids": [
+        "435740",
+        "503988"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.04,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "2486",
+      "question": "Is working on a W2 basis, with benefits paid to me, a good idea?",
+      "answer": "Working on a W2 basis with benefits paid to you is a good idea if you need healthcare, because group plans can be cheaper than individual plans and healthcare payments are not taxed [D1]. It is also beneficial if your salary falls between the 1099 and W2 with benefits options, as it provides a good compromise [D1]. However, if you don\u2019t use the healthcare benefits, that portion would be wasted [D1]. The W2 is the simplest method and is recommended if you do not intend to make this side business a significant income source [D4].",
+      "context_ids": [
+        "487791",
+        "238622",
+        "417295",
+        "194899",
+        "58937"
+      ],
+      "cited_ids": [
+        "487791",
+        "194899"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 2.86,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "8874",
+      "question": "When can you adjust for (and re-allow) a disallowed year-end (December) wash-sale loss?",
+      "answer": "You can adjust for and re-allow a disallowed year-end (December) wash-sale loss if you do not own the stock for 30 days after the sale, meaning the wash sale is fully closed out by the end of January or later, as long as the stock is not held for 30 days after the sale [D2][D5]. The loss is permitted once the stock is no longer owned for 30 days after the sale, which closes the wash-sale period [D2]. This allows the loss to be recognized when the stock is sold again after the 30-day period [D1][D4]. The wash-sale rule applies only if the purchase occurs within 30 days before or after the sale, and the 61-day wash-sale period includes both the 30 days before and after the sale [D3]. Therefore, if the stock is not owned for 30 days after the sale, the loss can be re-allowed [D2][D5].",
+      "context_ids": [
+        "151037",
+        "140267",
+        "132111",
+        "232540",
+        "292762"
+      ],
+      "cited_ids": [
+        "140267",
+        "292762",
+        "151037",
+        "232540",
+        "132111"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 4.52,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "7098",
+      "question": "Can another tax loss be used to offset capital gains taxes? How does it work?",
+      "answer": "Yes, another tax loss can be used to offset capital gains taxes. Capital losses are first offset against capital gains, and if there is still a net loss after that, it can be used to offset ordinary income up to $3,000 per year [D1][D4]. If there are no capital gains, the loss can be applied to ordinary income [D3]. Losses in excess of $3,000 can be carried forward to future years to reduce capital gains or ordinary income [D4]. This process is outlined in IRS Publication 550 [D1].",
+      "context_ids": [
+        "318321",
+        "34139",
+        "403608",
+        "217781",
+        "12351"
+      ],
+      "cited_ids": [
+        "318321",
+        "217781",
+        "403608"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 2.95,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "1783",
+      "question": "Freelancing Tax implication",
+      "answer": "Freelancing income is considered taxable income and must be declared on tax returns, with deductions allowed for directly related expenses [D4][D1]. For freelancers in India, income from freelancing can be declared as \"income from other sources\" using ITR-2 or ITR-1, and expenses related to work can be deducted if properly documented [D2][D5]. As a freelancer, you are responsible for paying income tax in India, while your client does not pay tax on the invoice, as the invoice is treated as an expense [D3]. In Quebec, freelancers may also be subject to federal and provincial sales taxes (GST and QST) if their revenue exceeds $30,000 over four quarters [D4].",
+      "context_ids": [
+        "156063",
+        "14609",
+        "576384",
+        "445298",
+        "421924"
+      ],
+      "cited_ids": [
+        "445298",
+        "156063",
+        "14609",
+        "421924",
+        "576384"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.3,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "1393",
+      "question": "Which is better when working as a contractor, 1099 or incorporating?",
+      "answer": "The passages do not directly compare 1099 contracting versus incorporating in a way that clearly states which is better overall. [D3] states that an LLC allows deduction of business expenses before tax, which can reduce taxable income, while 1099 contractors have limited expense deductions unless specifically allowed. [D4] notes that 1099 contractors can deduct certain business expenses, but only if they are legitimate and meet IRS criteria. [D1] suggests that forming an LLC as a member provides different tax treatment and benefits than being a 1099 contractor. However, no passage definitively concludes that one is better than the other. Therefore, I don't know based on the provided documents.",
+      "context_ids": [
+        "106684",
+        "220022",
+        "352640",
+        "234436",
+        "277812"
+      ],
+      "cited_ids": [
+        "352640",
+        "234436",
+        "106684"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.4,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "5064",
+      "question": "How much should a graduate student attempt to save?",
+      "answer": "A graduate student should attempt to save 10-20% per month, or $150-$300, depending on their current savings. If they have little savings, they might aim for 30-40% to build a stronger foundation. Saving more is especially beneficial if they can move to a less-expensive place, as this reduces expenses without sacrificing living costs. [D1]",
+      "context_ids": [
+        "2003",
+        "586289",
+        "319760",
+        "89239",
+        "326851"
+      ],
+      "cited_ids": [
+        "2003"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 2.1,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "8017",
+      "question": "Purchasing ETFs when (pretty much) everything else is maxed out",
+      "answer": "I don't know based on the provided documents.",
+      "context_ids": [
+        "100882",
+        "97836",
+        "480315",
+        "237133",
+        "263784"
+      ],
+      "cited_ids": [],
+      "context_hit": true,
+      "cited": false,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": true,
+      "seconds": 0.75
+    },
+    {
+      "qid": "7705",
+      "question": "Why would I pick a specific ETF over an equivalent Mutual Fund?",
+      "answer": "You might pick a specific ETF over an equivalent mutual fund if you want to short the fund, as ETFs allow shorting that mutual funds typically do not offer [D5]. ETFs are traded like stocks, which means there are no front-end or back-end loads when buying or selling, making them more convenient for investors who frequently trade or want to move funds between stocks and funds [D5]. For more sophisticated investors, ETFs offer the ability to use options to hedge against declines in value without incurring capital gains from selling shares [D4]. If you have access to a brokerage account within a 401k, you might be able to invest in a Vanguard mutual fund through its associated ETF, which may not be available directly in the 401k [D5]. However, for most retail investors, the limitations of mutual funds (like no intraday trading or options) may discourage speculative behavior, which is not in their best interest [D4].",
+      "context_ids": [
+        "500486",
+        "312015",
+        "524612",
+        "364735",
+        "539263"
+      ],
+      "cited_ids": [
+        "539263",
+        "364735"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 4.53,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "2075",
+      "question": "Are stories of turning a few thousands into millions by trading stocks real?",
+      "answer": "Yes, stories of turning a few thousand dollars into millions by trading stocks can be real, but they are typically due to extreme luck or exceptional circumstances [D1][D3]. These outcomes are not repeatable or sustainable and are often the result of rare events like short squeezes or market anomalies [D1]. The thought experiment in D5 shows that while some individuals may achieve large gains, most will lose money or gain only a small amount due to trading fees and volatility [D5]. Therefore, such stories are outliers, not a reliable strategy [D3][D5].",
+      "context_ids": [
+        "523393",
+        "519619",
+        "260983",
+        "506149",
+        "44417"
+      ],
+      "cited_ids": [
+        "523393",
+        "260983",
+        "44417"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 2.71,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "4837",
+      "question": "When applying for a mortgage, can it also cover outstanding debts?",
+      "answer": "No, when applying for a mortgage, it does not cover outstanding debts. The mortgage application evaluates your ability to pay debts, including existing ones, based on debt-to-income ratios [D3][D5]. Banks consider your total monthly debt, including mortgage, car loans, and student loans, when assessing your creditworthiness [D3][D5]. The mortgage itself does not cover or pay off existing debts; it is a separate loan for home ownership [D3].",
+      "context_ids": [
+        "245005",
+        "97925",
+        "465648",
+        "375632",
+        "32749"
+      ],
+      "cited_ids": [
+        "465648",
+        "32749"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 2.22,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "9060",
+      "question": "Buying puts without owning underlying",
+      "answer": "Buying puts without owning the underlying is completely normal [D1]. Every US brokerage permits this only within a margin account [D1]. You do not need to use the margin to trade options, but you will need a margin account to trade options [D1]. Buying a put does not leverage a position; instead, it provides downside protection, which is opposite to leverage [D2]. The risk of a put is the same regardless of whether you own the underlying stock [D4].",
+      "context_ids": [
+        "511093",
+        "528052",
+        "118762",
+        "359778",
+        "247902"
+      ],
+      "cited_ids": [
+        "511093",
+        "528052",
+        "359778"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 2.36,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "4714",
+      "question": "Personal finance app where I can mark transactions as \u201creviewed\u201d?",
+      "answer": "Mint allows you to create custom tags for transactions, such as \"reviewed,\" and mark each transaction as reviewed once you've reviewed it [D2][D3]. You can create a tag called \"reviewed\" and apply it to transactions after reviewing them [D3]. This feature is available in Mint, as suggested by the user in the discussion [D2]. BillGuard does not support marking transactions as \"reviewed\" based on the provided information [D5].",
+      "context_ids": [
+        "29812",
+        "505057",
+        "584450",
+        "256693",
+        "324833"
+      ],
+      "cited_ids": [
+        "505057",
+        "584450",
+        "324833"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 5.83,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "2348",
+      "question": "Why can't you just have someone invest for you and split the profits (and losses) with him?",
+      "answer": "Because fund managers and investment firms, even with large capital, cannot realistically cover 50% of potential losses, as they lack the financial capacity to underwrite such a risk [D3]. The idea of splitting profits and losses would require a significant amount of capital from the investor, which most retail investors do not have [D5]. Fund managers already operate on a model where they pool money and share both gains and losses, but they do not offer loss insurance or guarantee returns [D3][D5]. The structure only works if the investor has substantial capital and confidence in the manager, which is rare for most individuals [D1]. Without such capital, the risk of loss is too great to be shared equally [D3].",
+      "context_ids": [
+        "447619",
+        "151412",
+        "410166",
+        "309851",
+        "247486"
+      ],
+      "cited_ids": [
+        "410166",
+        "247486",
+        "447619"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.49,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "8959",
+      "question": "How is the opening-day price of a stock decided?",
+      "answer": "The opening-day price of a stock is determined by the best bid and offer made by traders at the start of the trading day, reflecting the balance of buying and selling interest [D1][D2][D3]. It is influenced by overnight news and information, which can cause a shift in the price from the previous day's close [D4][D5]. The opening price is the price of the first trade of the day and may differ from the previous day's closing price due to new information or market sentiment [D3][D4]. In some cases, a stock may not open at the previous close if there is significant news or an order imbalance [D2]. This process is consistent with the efficient markets hypothesis, where new information leads to a new price [D4].",
+      "context_ids": [
+        "118712",
+        "68907",
+        "52221",
+        "440959",
+        "91831"
+      ],
+      "cited_ids": [
+        "118712",
+        "68907",
+        "52221",
+        "440959",
+        "91831"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.38,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "5185",
+      "question": "Invest in low cost small cap index funds when saving towards retirement?",
+      "answer": "Yes, investing in low-cost small cap index funds is a valid strategy when saving towards retirement [D3][D4]. Small cap index funds can be part of a diversified portfolio, especially when balanced with large cap funds [D3]. Diversifying across indexes like the S&P 500 and Russell 2000 can help capture market growth while maintaining a hands-off approach [D3]. Since you are young and have a long time horizon, such investments can help build long-term retirement wealth [D2][D4]. However, it's important to consider minimum investment requirements and to rebalance periodically to maintain desired allocations [D1][D3].",
+      "context_ids": [
+        "376485",
+        "9597",
+        "241202",
+        "579848",
+        "580313"
+      ],
+      "cited_ids": [
+        "241202",
+        "579848",
+        "9597",
+        "376485"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.2,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "8832",
+      "question": "Is it possible to buy commodity ETFs (e.g. silver) through Questrade?",
+      "answer": "Yes, it is possible to buy commodity ETFs (e.g. silver) through Questrade because Questrade offers US stock exchange transactions and ETFs are traded like stocks [D1][D2]. ETFs are available through almost any brokerage firm, including Questrade, and you can invest in commodity-based ETFs such as those based on gold or silver [D3][D5]. Since ETFs trade like stocks on exchanges, and Questrade allows trading on US stock exchanges, it supports such investments [D1][D3]. There is no mention in the passages that Questrade does not offer commodity ETFs, so based on the information provided, it is feasible [D1][D3][D5].",
+      "context_ids": [
+        "94689",
+        "597351",
+        "13885",
+        "386796",
+        "332924"
+      ],
+      "cited_ids": [
+        "94689",
+        "597351",
+        "13885",
+        "332924"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.54,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "3451",
+      "question": "Should you keep your stocks if you are too late to sell?",
+      "answer": "You should keep your stocks if you are too late to sell, because selling at a loss means you have already incurred a loss, and holding the stock may allow it to recover [D1][D4]. If you believe the stock will go up in the future, holding it is rational and can lead to gains [D5]. However, if you have no confidence in the stock's future performance, selling may be better to avoid further losses [D1]. The decision should be based on your future outlook, not emotional reactions [D3]. If you are too late to sell, holding the stock may still be the better option if you believe in its long-term potential [D1][D5].",
+      "context_ids": [
+        "221869",
+        "292338",
+        "251536",
+        "99132",
+        "420974"
+      ],
+      "cited_ids": [
+        "221869",
+        "99132",
+        "420974",
+        "251536"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.25,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "9481",
+      "question": "What are reasonable administrative fees for an IRA?",
+      "answer": "Reasonable administrative fees for an IRA are zero, as stated in [D1][D2][D4]. These fees are not part of the investment itself but are administrative, and providers like Vanguard and Fidelity charge no such fees [D2]. The passage notes that mutual fund expenses are separate and must be paid from within the IRA, not as administrative fees [D3]. A fee of .25% is considered excessive and unreasonable [D4].",
+      "context_ids": [
+        "132760",
+        "402240",
+        "569953",
+        "30417",
+        "231012"
+      ],
+      "cited_ids": [
+        "132760",
+        "402240",
+        "30417",
+        "569953"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 2.31,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "4641",
+      "question": "Where should I park my rainy-day / emergency fund?",
+      "answer": "You should park your rainy-day / emergency fund in liquid, easily accessible assets that are safe from loss in value, such as a savings account, money market account, or a high-yield savings account [D3][D4]. These accounts are typically FDIC insured and provide easy access to your money, which is essential for emergencies [D3][D4]. While CDs can be considered for a portion of your fund, they carry penalties and liquidity risks if accessed early [D2]. For optimal safety and accessibility, most of your emergency fund should be in truly liquid assets, with only a small portion potentially in longer-term CDs [D2][D3].",
+      "context_ids": [
+        "32833",
+        "497993",
+        "376148",
+        "253614",
+        "580025"
+      ],
+      "cited_ids": [
+        "376148",
+        "253614",
+        "497993"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.11,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "7071",
+      "question": "ESPP strategy - Sell right away or hold?",
+      "answer": "You should sell right away if there is no lockup period and you can finance contributions at a non-onerous rate, as this maximizes returns and minimizes risk [D2]. Selling right away is essentially a guaranteed bonus with minimal risk, especially if the stock price doesn't drop before sale [D1]. However, buying and selling on the same day is generally not allowed, and there may be a short administrative lockup period [D5][D2]. Tax considerations do not justify holding the stock, as you will pay taxes on gains regardless, and the tax treatment is not a strong enough reason to delay sale [D4]. If you intend to hold long-term, the stock must have strong investment merits beyond the discount [D5].",
+      "context_ids": [
+        "133644",
+        "294573",
+        "71713",
+        "511678",
+        "127702"
+      ],
+      "cited_ids": [
+        "294573",
+        "133644",
+        "127702",
+        "511678"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.6,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "9646",
+      "question": "Do common stocks and preferred stocks have any differences in terms of percentage of the company per unit they represent?",
+      "answer": "I don't know based on the provided documents.",
+      "context_ids": [
+        "251713",
+        "272784",
+        "46428",
+        "580512",
+        "236482"
+      ],
+      "cited_ids": [],
+      "context_hit": true,
+      "cited": false,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": true,
+      "seconds": 0.66
+    },
+    {
+      "qid": "11088",
+      "question": "Am I required to have a lawyer create / oversee creation of my will?",
+      "answer": "No, you are not required to have a lawyer create your will, as you can use a form or computer program to make a will, provided it is properly witnessed [D1]. However, if you want a will drafted for specific needs or if your jurisdiction has complex rules, a lawyer may be necessary [D3][D1]. In some states, a holographic will (in your own handwriting) may be valid, but it must be verified and may not be recognized under state law [D1]. A simple will can be created using services like LawDepot, which works well for straightforward cases [D3]. Note that significant life changes, such as marriage, may invalidate a current will, and this depends on your jurisdiction [D3].",
+      "context_ids": [
+        "437100",
+        "209846",
+        "547388",
+        "542613",
+        "487343"
+      ],
+      "cited_ids": [
+        "437100",
+        "547388"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.39,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "5045",
+      "question": "Why are we taxed on revenue and companies on profit?",
+      "answer": "I don't know based on the provided documents.",
+      "context_ids": [
+        "120649",
+        "202767",
+        "286383",
+        "471700",
+        "123170"
+      ],
+      "cited_ids": [],
+      "context_hit": false,
+      "cited": false,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": true,
+      "seconds": 0.59
+    },
+    {
+      "qid": "4007",
+      "question": "What is a reasonable salary for the owner and sole member of a small S-Corp?",
+      "answer": "A reasonable salary for the owner and sole member of a small S-Corp depends on the nature of the work and the peer salary levels in similar businesses. If the owner is doing semi-unskilled work part-time, $20,000 might be reasonable, but if the work is professional or full-time, a significantly higher amount is needed [D1]. The IRS, in the Watson v. Commissioner case, determined that a reasonable salary for a sole owner in a successful accounting firm was $93,000 based on a study of peer salaries and owner compensation [D1][D3]. This amount reflects a reasonable salary for a professional in a similar business context [D1]. Therefore, a reasonable salary should be based on market rates for similar roles and industries [D1][D3].",
+      "context_ids": [
+        "556220",
+        "170933",
+        "388704",
+        "515233",
+        "249322"
+      ],
+      "cited_ids": [
+        "556220",
+        "388704"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.72,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "4700",
+      "question": "Better to get loan from finance company or bank considering the drop of credit score?",
+      "answer": "It is better to get a loan from a bank than a finance company considering the drop in credit score, because banks generally offer better rates on personal loans and are less likely to lend to people with poor credit, which may result in fewer credit inquiries. However, if a person's credit is so bad that a bank will not lend, then a finance company may be the only option, even though it comes with a higher interest rate and a greater risk of financial difficulty. A mortgage broker can reduce the credit score impact by doing a single hard pull instead of multiple inquiries, which is more efficient than visiting multiple banks or finance companies. The drop in credit score is minimal regardless of whether you go to one institution or many, as long as you only make one inquiry. Note that banks typically offer better rates than finance companies, especially for those with stable credit histories [D5][D2].",
+      "context_ids": [
+        "345137",
+        "423569",
+        "204478",
+        "505181",
+        "545123"
+      ],
+      "cited_ids": [
+        "545123",
+        "423569"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.99,
+      "faithfulness": "PARTIAL"
+    },
+    {
+      "qid": "3067",
+      "question": "Should I make extra payments to my under water mortgage or increase my savings?",
+      "answer": "You should compare the interest rate on your mortgage to the return you can earn by investing your extra money. If your mortgage interest rate is higher than the return on any investment you could make (like a stock market investment or a CD), then it's better to use the extra money to pay down your mortgage [D2][D3][D5]. However, if you have higher-interest debt (like credit card debt) or can invest the money to earn a better return, then prioritize that instead [D2]. If you are disciplined and can save consistently, saving early provides long-term benefits that grow over time [D1]. Ultimately, if you have a financial goal within the next 3\u20135 years that requires that money, meeting that goal should take priority [D5].",
+      "context_ids": [
+        "477907",
+        "423403",
+        "560915",
+        "336276",
+        "341837"
+      ],
+      "cited_ids": [
+        "423403",
+        "560915",
+        "341837",
+        "477907"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.63,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "3125",
+      "question": "Claiming mileage allowances, what are the rules/guidelines?",
+      "answer": "The rules state that you must choose between a mileage deduction or an actual expenses deduction, with the mileage deduction covering all costs of using the car except parking fees, tolls, and insurance costs [D3]. The 2015 standard mileage rate was 57.5 cents per mile, and the 2016 rate was 54 cents per mile [D2]. For business miles, the reimbursement must be substantiated by the business purpose or number of business miles driven [D2]. If the per diem or allowance exceeds the substantiated amount, the excess is taxable as wages and must be reported on Form W-2 with code [D2].",
+      "context_ids": [
+        "89008",
+        "76618",
+        "196463",
+        "34810",
+        "146388"
+      ],
+      "cited_ids": [
+        "196463",
+        "76618"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.27,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "3103",
+      "question": "AVS Address Verification System of BOTH Credit and Debit Cards - WHERE, HOW?",
+      "answer": "The AVS Address Verification System (AVS) is used for both credit and debit cards and works by verifying the billing address against the one on file with the issuing bank via a web or phone service [D2]. It does not use the credit card stripe and instead relies on the issuing bank's database to validate the address [D2]. AVS verifies the numeric parts of the address, such as the zip code and billing address, but does not typically verify the cardholder name unless the bank supports it (e.g., American Express) [D1]. Debit card purchases without PIN are treated as credit card purchases and thus subject to the same AVS verification process [D4].",
+      "context_ids": [
+        "176596",
+        "229937",
+        "456679",
+        "280699",
+        "246989"
+      ],
+      "cited_ids": [
+        "229937",
+        "176596",
+        "280699"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.36,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "684",
+      "question": "Beyond RRSP deductions, how does a high income earner save on taxes?",
+      "answer": "High income earners in Canada may not be able to deduct certain types of losses, such as gambling losses or passive rental losses, which phase out below the $250K income level [D4]. They also cannot deduct contributions to 529 plans, which are considered gifts subject to gift tax [D4]. To save on taxes, high income earners might consider becoming self-employed to access business deductions on Schedule C or Form 1120S, or switch to capital gains, which are taxed at lower rates [D4]. However, these options are not directly related to RRSPs or tax-deferred growth, and the passages do not provide a clear alternative tax-saving mechanism beyond RRSPs for high earners [D1][D5].",
+      "context_ids": [
+        "314383",
+        "363026",
+        "274360",
+        "6103",
+        "51086"
+      ],
+      "cited_ids": [
+        "6103",
+        "314383",
+        "51086"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.91,
+      "faithfulness": "PARTIAL"
+    },
+    {
+      "qid": "10136",
+      "question": "How to minimise the risk of a reduction in purchase power in case of Brexit for money held in a bank account?",
+      "answer": "To minimise the risk of a reduction in purchasing power in case of Brexit for money held in a bank account, convert your excess currency into the currency you will be spending (e.g., EUR if moving to an EU country), as this eliminates uncertainty about currency fluctuations and reduces variance in outcomes [D3]. This approach acts as a natural hedge, ensuring your savings align with your future expenditures [D1]. However, this only works if you are certain of moving to a country using that currency; if you plan to move elsewhere, such as to the US, the risk is not fully mitigated [D3]. Avoid treating currency diversification as a general investment strategy without a clear purpose, as it may increase rather than reduce risk [D1].",
+      "context_ids": [
+        "466950",
+        "51337",
+        "205685",
+        "12623",
+        "304500"
+      ],
+      "cited_ids": [
+        "205685",
+        "466950"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.68,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "7509",
+      "question": "Investment Portfolio Setup for beginner",
+      "answer": "For a beginner, start with a low-cost, no-load mutual fund or ETF that tracks a broad market index, as these spread risk and are easier to understand than individual stocks [D1][D5]. Avoid day trading or actively managing a portfolio, as it is not advisable for beginners [D1]. Begin with a small investment, such as a single purchase of an ETF or bond, using \"toy money\" to learn the process and understand fees without risking significant returns [D4]. Ensure the brokerage account has low fees, including order and annual fees, to minimize the impact of transaction costs [D4][D5]. A savings account or money market account may be a suitable first step if the beginner has limited financial literacy, as these are easier to understand and manage [D3].",
+      "context_ids": [
+        "195156",
+        "89110",
+        "406711",
+        "488015",
+        "312821"
+      ],
+      "cited_ids": [
+        "195156",
+        "312821",
+        "488015",
+        "406711"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.86,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "1159",
+      "question": "what is the best way to do a freelancing job over the summer for a student",
+      "answer": "The best way to do a freelancing job over the summer for a student is to search for \"[subject] student freelance\" on sites like oDesk, research tax concerns and how to price your time, and start working\u2014ensuring it does not interfere with studies [D1]. You should treat your freelancing income as business to claim maximum deductions [D2]. Additionally, if you're studying a field like computer science, there are many freelance opportunities in programming that could lead to a first job after university [D1]. However, freelancing may interfere with studies if not managed well, so it's important to keep academic priorities in mind [D1].",
+      "context_ids": [
+        "163881",
+        "156063",
+        "347181",
+        "112669",
+        "271812"
+      ],
+      "cited_ids": [
+        "163881",
+        "156063"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 2.94,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "1736",
+      "question": "How can people have such high credit card debts?",
+      "answer": "People can have high credit card debts because they may lack financial discipline, leading them to spend more than they can afford, and because they often only make minimum payments, allowing debt to grow quickly due to high interest rates [D5]. High credit card debt can also result from poor financial habits, such as overspending and not paying the full balance monthly, which can indicate out-of-control behavior [D4]. Additionally, individuals in lower income brackets may have fewer credit cards or no credit cards at all, so high debt is more common among higher-income groups who may use credit cards for convenience and have lower interest rates on their balances [D1]. The presence of high debt may also stem from not understanding the difference between income and wealth, or from not having a proper budget to manage expenses [D3][D1].",
+      "context_ids": [
+        "562896",
+        "298908",
+        "511714",
+        "475668",
+        "345448"
+      ],
+      "cited_ids": [
+        "345448",
+        "475668",
+        "562896",
+        "511714"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.85,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "2395",
+      "question": "Freelance site with lowest commission fees?",
+      "answer": "I don't know based on the provided documents.",
+      "context_ids": [
+        "158091",
+        "179066",
+        "597699",
+        "201226",
+        "115584"
+      ],
+      "cited_ids": [],
+      "context_hit": true,
+      "cited": false,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": true,
+      "seconds": 0.63
+    },
+    {
+      "qid": "2580",
+      "question": "Stock market vs. baseball card trading analogy",
+      "answer": "The stock market can be analogized to baseball card trading, where \"Bobs\" represent investors buying stocks or cards for speculative value and popularity, while \"Steve's\" represent investors seeking long-term income or appreciation. Tech stocks, like fad stocks, are compared to baseball cards that drive bubbles due to speculative demand. The analogy suggests that both markets involve speculative buying based on perceived future value, with some investors focusing on income streams (like Daves) rather than capital gains. However, the analogy breaks down because stock trading involves real financial outcomes and company earnings, while baseball card trading does not generate income or dividends [D1][D2].",
+      "context_ids": [
+        "344118",
+        "11988",
+        "187675",
+        "367845",
+        "371720"
+      ],
+      "cited_ids": [
+        "344118",
+        "11988"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.01,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "715",
+      "question": "what would you do with $100K saving?",
+      "answer": "If you have $100K to save, the first step is to breathe and promise yourself you will not make any short-term decisions about it, as it can be an emotional time [D3]. You should open a new savings account at your bank or credit union to keep the money safe and sound [D3]. If you want to grow the money, consider investing it in a Roth IRA or a stock-indexed fund, as the stock market has historically outperformed other investments over the long term [D2]. However, if you are not disciplined, putting the money into your primary residence might be safer, though it limits access to the funds unless you downsize [D2].",
+      "context_ids": [
+        "273925",
+        "133120",
+        "113885",
+        "548758",
+        "569211"
+      ],
+      "cited_ids": [
+        "113885",
+        "133120"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.33,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "9644",
+      "question": "If early exercise is a bad idea, why American option is more expensive than European [duplicate]",
+      "answer": "Early exercise is not always a bad idea because in certain situations, it is advantageous\u2014such as when a dividend is paid and the dividend exceeds the option's time value, or when a put option is exercised early due to bankruptcy, or when a deep ITM currency option faces currency depreciation [D3][D1]. These specific scenarios make early exercise optimal, increasing the value of the American option over the European option, which can only be exercised at expiration [D1][D4]. Therefore, the higher price of the American option reflects the added value from these early exercise opportunities [D3][D5]. The difference in value arises because the American option includes the possibility of early exercise in favorable conditions [D3][D5].",
+      "context_ids": [
+        "358520",
+        "6771",
+        "194605",
+        "333408",
+        "364575"
+      ],
+      "cited_ids": [
+        "194605",
+        "358520",
+        "333408",
+        "364575"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.3,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "9391",
+      "question": "Should I replace bonds in a passive investment strategy",
+      "answer": "No, you should not replace bonds in a passive investment strategy because bonds provide diversification and stability, especially during market downturns [D2][D3][D4]. Bonds have relatively low risk and can offset stock portfolio losses, contributing to a more balanced and resilient portfolio [D3][D4]. Passive strategies rely on maintaining a constant asset mix, and removing bonds would reduce diversification and increase overall portfolio volatility [D2][D5]. Government and blue-chip corporate bonds, in particular, offer stability and low correlation with stocks [D3][D4]. Therefore, bonds remain a valuable component of passive portfolios [D3][D4].",
+      "context_ids": [
+        "535518",
+        "113786",
+        "136515",
+        "303037",
+        "248158"
+      ],
+      "cited_ids": [
+        "113786",
+        "136515",
+        "303037",
+        "248158"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.1,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "6131",
+      "question": "Is it ever a good idea to close credit cards?",
+      "answer": "Yes, it can be a good idea to close credit cards, especially if they have an annual fee or if you are overspending on them [D1][D3]. Closing unused cards can simplify your financial life and reduce the need to monitor them for fraud [D1]. It may also be beneficial if you have a specific reason, such as making room for a newer card with better incentives or to avoid annual fees [D5]. However, it's important to consider the impact on your credit score and average account age before closing [D2][D1]. You should only close cards if you have a valid reason, such as an annual fee, and not do so if it would harm your credit score or reduce your credit history length [D3][D4].",
+      "context_ids": [
+        "326094",
+        "116243",
+        "391384",
+        "218088",
+        "334111"
+      ],
+      "cited_ids": [
+        "326094",
+        "391384",
+        "334111",
+        "116243",
+        "218088"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.54,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "8456",
+      "question": "What typically happens to unvested stock during an acquisition?",
+      "answer": "Unvested restricted stock units (RSUs) or employee stock options typically either vest immediately or are converted to a new schedule with adjusted units or values, depending on the terms in the grant documentation [D1]. In a stock-for-stock acquisition, the unvested RSUs are often converted into equivalent stock in the acquiring company, or replaced with cash consideration, especially if the acquiring company is private [D2][D5]. The specific treatment is usually outlined in the original grant agreement or communicated by HR [D1][D5]. If an employee voluntarily leaves the company, unvested stock is typically forfeited [D5].",
+      "context_ids": [
+        "257853",
+        "518340",
+        "472470",
+        "421039",
+        "555276"
+      ],
+      "cited_ids": [
+        "257853",
+        "518340",
+        "555276"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.03,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "4484",
+      "question": "Has the likelihood of getting a lower interest rate by calling & asking been reduced by recent credit card regulations?",
+      "answer": "Yes, the likelihood of getting a lower interest rate by calling and asking has been reduced by recent credit card regulations, as issuers are less likely to lower rates to retain customers or attract new ones [D2]. The new regulations may have motivated issuers to find new ways to \"gouge\" customers, and some issuers have dropped their riskiest customers as a result [D2]. According to D2, credit rating and history with the issuer are now larger factors, making it less likely that rates will be lowered just to keep a customer [D2]. D3 supports that direct calls can still yield results, with many issuers agreeing to lower rates when a customer explains a paydown plan [D3]. However, D2 suggests that overall, the regulatory environment has made rate reductions less likely [D2].",
+      "context_ids": [
+        "481898",
+        "33990",
+        "36826",
+        "55084",
+        "542608"
+      ],
+      "cited_ids": [
+        "33990",
+        "36826"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.76,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "8332",
+      "question": "Why do put option prices go higher when the underlying stock tanks (drops)?",
+      "answer": "Put option prices go higher when the underlying stock tanks because the market expects greater volatility and a higher probability that the stock will fall further, which increases implied volatility. This increased volatility raises the perceived risk and potential upside of the put option, leading to higher prices. The market's fear during a stock drop causes investors to buy puts for protection, driving demand and prices up. This behavior is consistent with the idea that people are willing to pay higher premiums when stocks go down. [D2][D4][D5]",
+      "context_ids": [
+        "115652",
+        "13260",
+        "328794",
+        "232261",
+        "50726"
+      ],
+      "cited_ids": [
+        "13260",
+        "232261",
+        "50726"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 2.75,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "3875",
+      "question": "Does freedom to provide services allow me contracting in Germany without paying taxes there (but in my home EU country)?",
+      "answer": "Yes, if you provide services from your home EU country and do not reside in Germany for more than half a year, you are generally not considered a resident for tax purposes and thus do not pay taxes in Germany [D2]. Since you are not physically present in Germany and your services are provided from your home EU country, Germany will not tax your income [D1]. This is consistent with EU tax rules that prevent double taxation and allow services to be taxed in the country where the service provider resides [D1][D2]. However, if you move to Germany to perform work at a customer's location, the situation changes and tax residency may be established [D1].",
+      "context_ids": [
+        "136315",
+        "249859",
+        "77488",
+        "480400",
+        "588211"
+      ],
+      "cited_ids": [
+        "249859",
+        "136315"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.24,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "3594",
+      "question": "If I were to get into a life situation where I would not be able to make regular payments, do lenders typically provide options other than default?",
+      "answer": "Yes, lenders typically provide options other than default, such as renegotiating terms, adjusting interest rates, or lengthening payment schedules, especially if you contact them early and openly discuss your situation [D4][D5]. Some lenders may work with you to create a repayment plan, particularly if your reduced income is temporary [D4]. Additionally, debt counseling services can assist in managing payments and may help you avoid default [D4]. However, the availability of these options depends on the lender\u2019s policies and the duration of your financial hardship [D4].",
+      "context_ids": [
+        "287571",
+        "246882",
+        "141320",
+        "490294",
+        "501433"
+      ],
+      "cited_ids": [
+        "490294",
+        "501433"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 2.89,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "6683",
+      "question": "Who are the sellers for the new public stocks?",
+      "answer": "The sellers for the new public stocks are the company selling new shares during the IPO [D3]. In an IPO, the seller is the company itself [D3]. Secondary sales, where existing holders sell at the IPO price, are a less common occurrence [D3]. Therefore, the primary sellers of new public stocks are the company issuing the shares [D3].",
+      "context_ids": [
+        "432727",
+        "53993",
+        "592187",
+        "502091",
+        "147792"
+      ],
+      "cited_ids": [
+        "592187"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 1.82,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "4465",
+      "question": "How to donate to charity that will make a difference?",
+      "answer": "Donate to a charity that aligns with your values and causes you to personally visit or understand the work being done, such as a Veteran's Center or School for the Blind, to ensure your donation makes a tangible difference [D5]. You can donate to a non-profit for a specific purpose, like funding a new x-ray machine or a dining hall, which ensures the money is used effectively [D2]. Consider donating anonymously through a CAF Charity Account or a similar intermediary to protect your privacy while still supporting a cause [D4]. Make sure the donation is directed to a real charity, not a scam, by verifying through trusted sources or by supporting a child with a food item who genuinely needs help [D3]. Avoid donating to large agencies without personal connection, as it may feel less impactful [D5].",
+      "context_ids": [
+        "375708",
+        "158968",
+        "132881",
+        "326167",
+        "379353"
+      ],
+      "cited_ids": [
+        "379353",
+        "158968",
+        "326167",
+        "132881"
+      ],
+      "context_hit": false,
+      "cited": true,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 3.63,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "7124",
+      "question": "How come we can find stocks with a Price-to-Book ratio less than 1?",
+      "answer": "We can find stocks with a Price-to-Book ratio less than 1 because the stock price may be lower than the book value of equity, which can happen if the company is in a state of retiring stock with debt, or if it is selling penny stocks that are inherently undervalued [D1]. This situation may also arise when the market has negative expectations about the company's future performance, leading to a price that falls below book value [D4]. The Price-to-Book ratio is based on past balance sheet data and current price, so if the current price is significantly lower than the book value, the ratio will be less than 1 [D3]. Such a ratio may indicate financial distress or speculative pricing, and it does not necessarily mean the stock is a bad investment, only that the market has a specific view [D4].",
+      "context_ids": [
+        "558617",
+        "429196",
+        "171135",
+        "583708",
+        "533140"
+      ],
+      "cited_ids": [
+        "558617",
+        "583708",
+        "171135"
+      ],
+      "context_hit": true,
+      "cited": true,
+      "relevant_cited": true,
+      "invalid_cite": false,
+      "abstained": false,
+      "seconds": 4.07,
+      "faithfulness": "SUPPORTED"
+    },
+    {
+      "qid": "7754",
+      "question": "Inverse Relationship between Volatility and Beta",
+      "answer": "I don't know based on the provided documents.",
+      "context_ids": [
+        "503449",
+        "79415",
+        "158717",
+        "220327",
+        "197527"
+      ],
+      "cited_ids": [],
+      "context_hit": true,
+      "cited": false,
+      "relevant_cited": false,
+      "invalid_cite": false,
+      "abstained": true,
+      "seconds": 0.64
+    }
+  ]
+}

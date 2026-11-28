@@ -1,87 +1,145 @@
-# Documentation: Minimal Retrieval-Augmented Generation (RAG) Web Application
+# finrag: measured retrieval-augmented generation on FiQA
 
-## Introduction
-This application is a streamlined Retrieval-Augmented Generation (RAG) system designed to provide accurate answers based strictly on user-uploaded documents. By combining document processing, vector embeddings, and Large Language Model (LLM) generation, the system ensures that responses are grounded in provided data, minimizing hallucinations and providing a reliable tool for document interrogation.
+A question-answering system for personal-finance and investing questions. It retrieves forum posts from
+the FiQA-2018 corpus (57,638 posts) and has a local LLM answer with citations to them. Every stage is measured
+against FiQA's human relevance labels, and settings were chosen on the dev split before the test split was run once.
 
-## Technology Stack
-The application is built using a modern, lightweight, and efficient stack:
+Everything runs locally (Ollama + Hugging Face models) on a 6 GB laptop GPU. There is no paid API.
 
-### Backend
-- **FastAPI**: A high-performance web framework for building APIs with Python.
-- **Cohere API**: Utilized for high-quality text embeddings (`embed-english-v3.0`) and advanced text generation (`command-r-plus`).
-- **PyPDF**: Used for extracting textual content from PDF files.
-- **LangChain Text Splitters**: Employed to divide large documents into manageable, overlapping chunks.
-- **NumPy**: used for mathematical operations, specifically calculating cosine similarity for vector retrieval.
-- **Python-Dotenv**: Manages environment variables such as API keys.
+## Pipeline
 
-### Frontend
-- **HTML5/CSS3**: Provides a clean, responsive, and professional user interface.
-- **Vanilla JavaScript**: Handles asynchronous API calls (Fetch API) and dynamic UI updates.
+```
+question ─┬─ BM25 (written from scratch, scipy sparse matrix) ── top 100 ─┐
+          └─ dense (nomic-embed-text, exact numpy search) ─────── top 100 ─┴─ weighted RRF ── top 5 ── qwen3:4b-instruct ── answer with [D1]..[D5] citations
+```
 
-## Core Logic and Workflow
-The application follows a standard RAG pipeline divided into two main phases:
+A cross-encoder reranking stage is implemented and was evaluated, but it is **not** in the final pipeline
+because it did not help (see results).
 
-### Phase 1: Document Processing and Indexing
-1. **Upload**: The user uploads a PDF or TXT file through the web interface.
-2. **Extraction**: The system reads the file content. For PDFs, it iterates through pages to collect all text.
-3. **Chunking**: The text is split into chunks of 500 characters with a 50-character overlap.
-4. **Embedding**: Each chunk is sent to the Cohere API to generate a vector representation.
-5. **Storage**: The embeddings and original text chunks are stored in an in-memory vector store.
+## Retrieval results (test, 648 questions, run once)
 
-### Phase 2: Retrieval and Generation
-1. **Query Input**: The user submits a question via the chat interface.
-2. **Query Embedding**: The question is converted into a vector.
-3. **Similarity Search**: Calculates cosine similarity between the query and stored chunks.
-4. **Retrieval**: The top 10 most relevant chunks are retrieved.
-5. **Generation**: The LLM (Cohere Command-R) processes the prompt and generates a response based strictly on the provided context.
+| Setup | nDCG@10 | Recall@10 | Recall@100 | MRR@10 | nDCG@10 vs selected (95% CI) |
+|---|---|---|---|---|---|
+| **Hybrid: RRF k=10, BM25 weight 0.5 (selected on dev)** | **0.391** | **0.469** | **0.688** | **0.468** | — |
+| Dense + MiniLM cross-encoder rerank, depth 10 | 0.383 | 0.450 | 0.682 | 0.460 | −0.008 [−0.020, +0.004] |
+| Dense only | 0.377 | 0.450 | 0.682 | 0.455 | −0.014 [−0.023, −0.004] |
+| BM25 only | 0.243 | 0.304 | 0.534 | 0.306 | −0.148 [−0.168, −0.128] |
 
-## Setup and Installation
+The confidence intervals come from a paired bootstrap over test questions (10,000 resamples). Our BM25 scores
+0.243 nDCG@10, close to the 0.236 the BEIR paper reports for FiQA, which is a sanity check on the implementation.
 
-### Prerequisites
-- Python 3.8 or higher
-- A valid Cohere API Key
+Source: `results/retrieval_test.json`. The dev tuning grid (30 setups) is in `results/retrieval_dev.json`.
 
-### Installation Steps
-1. Navigate to the project directory.
-2. Install the required dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Create a `.env` file in the root directory and add your Cohere API key:
-   ```text
-   COHERE_API_KEY=your_api_key_here
-   ```
+### What the numbers say
 
-### Running the Application
-1. Start the FastAPI server:
-   ```bash
-   uvicorn main:app --reload
-   ```
-2. Open your web browser and navigate to:
-   `http://localhost:8000`
+1. **Dense retrieval does most of the work.** It is 0.134 nDCG@10 above BM25 on test.
+2. **Hybrid fusion helps a little, but only with a lower BM25 weight.** With equal weights, RRF fusion scored
+   *below* dense alone on dev (0.379 vs 0.398). With the BM25 list's votes halved, hybrid beats dense by 0.014 on
+   test, and the 95% CI excludes zero. The gain is real but small (about 4% relative).
+3. **Cross-encoder reranking adds nothing clear on top of dense retrieval.**
+   - On dev, every reranked dense or hybrid setup scored below its first stage, and scores fell further as rerank
+     depth grew (bge-reranker-base at depth 100: 0.325 vs 0.398 for dense).
+   - On test, dense + MiniLM scored slightly above dense alone (0.383 vs 0.377). That difference was not tested for
+     significance. Against hybrid, the reranked setup is not significantly different, and it adds about 53 ms per question.
+   - The reranker itself works. Reranking the BM25 top 100 on dev lifts nDCG@10 from 0.260 to 0.358
+     (`results/reranker_check_dev.json`). That is a lift similar to the BEIR baseline on test (0.236 to 0.347).
+   - So the reranker fixes weak BM25 rankings but not dense ones. One possible reason, not yet tested: both rerankers
+     were trained on MS MARCO (web search), and the dense model already captures what they add.
+4. **Choosing on dev mattered.** On dev, the original design (equal-weight RRF) scored below dense alone
+   (0.379 vs 0.398). The BM25 weight was the setting that made hybrid worth having.
 
-## Deployment (Vercel)
-This project is configured for easy deployment on Vercel:
-1. Connect your repository to Vercel.
-2. Add `COHERE_API_KEY` to your Vercel project's **Environment Variables**.
-3. Deploy! The `vercel.json` and `requirements.txt` will handle the configuration automatically.
+## Generation results (100 test questions, fixed random sample, seed 0)
 
-## Troubleshooting: Connection Errors
-If you see a "Connection error" on the interface, ensure:
-1. The backend server is actually running (`uvicorn main:app`).
-2. You are visiting `http://localhost:8000` in your browser.
-3. **Do NOT** open the `index.html` file directly from your folder (e.g., `file:///C:/.../index.html`). This will block API calls due to browser security restrictions.
+FiQA has relevance labels but **no reference answers**, so answer correctness is not measured. The table shows what
+can be measured.
 
-## Key Functions
+| Metric | Value | n |
+|---|---|---|
+| A labelled-relevant post is in the top-5 context | 61% | 100 |
+| Answered (did not abstain) | 87% | 100 |
+| Answers that cite at least one passage | 100% | 87 |
+| Answers that cite a label that was not given (e.g. [D9]) | 0% | 87 |
+| Answers that cite a labelled-relevant post | 59% | 87 |
+| ... when a relevant post was in the context | 93% | 55 |
+| Abstained when no labelled-relevant post was in the context | 18% | 39 |
+| Abstained even though a relevant post was in the context | 10% | 61 |
+| Judge: all claims supported by the passages | 83 of 87 (95%) | 87 |
+| Judge: some claims unsupported (PARTIAL) | 4 of 87 | 87 |
+| Answer latency, p50 / p95 | 3.2 s / 4.0 s | 100 |
 
-### Backend (main.py)
-- `extract_text(file)`: Identifies file type and extracts raw text securely.
-- `get_embeddings(texts)`: Processes text chunks and retrieves embeddings from Cohere with graceful fallback mechanisms.
-- `upload_document()`: Primary endpoint for file processing and indexing.
-- `ask_question()`: Handles retrieval and LLM response generation with fallback to secondary models if needed.
-- `health_check()`: GET `/health` endpoint to verify service status.
+Source: `results/generation_test.json`.
 
-### Frontend (script.js)
-- `handleFiles()`: Manages file selection and drag-and-drop feedback.
-- `askQuestion()`: Manages the chat interaction and provides detailed network error feedback.
+How to read it:
+- **Citation format is reliable** (100% cite, 0 invalid labels). When a relevant post is in the context, the model cites it 93% of the time.
+- **The model rarely abstains when retrieval misses.** When no labelled-relevant post was in the top 5, it still
+  answered 82% of the time. Part of this is expected, because FiQA labels are incomplete and an unlabelled post can
+  still answer the question. Measuring how much is part of the error analysis below.
+- **The judge's 95% "supported" is not yet trustworthy.** The judge is the same 4B model as the generator, and LLM
+  judges tend to rate their own outputs well. It is being checked against 20 human labels (pending, see below).
 
+## Limitations
+
+- One dataset (FiQA), English only, one domain.
+- Relevance labels are incomplete, so some "misses" are relevant posts nobody labelled. This affects every number above.
+- No reference answers: correctness and completeness of answers are not claimed.
+- Generation is evaluated on 100 questions, so rates have wide error bars (about ±10 points at 50%).
+- The LLM judge is unvalidated until the human agreement check is done.
+- A 4B local model is weaker than hosted models, and the system needs a GPU and Ollama, so it is not deployed.
+- Reranker speed inside the dev tuning run was much slower than in isolation (about 17 to 35 pairs/s vs 243 pairs/s
+  for MiniLM in `check_reranker.py`). The cause was not found, so timings from that run are not reported.
+
+## Pending (owner: Sai)
+
+- [ ] Human check of the judge: label 20 answers blind in `results/generation_manual_check.csv`, then report agreement here.
+- [ ] Error analysis of 20 test questions the selected setup misses entirely, with counts by cause.
+
+## Run it
+
+Requirements: Python 3.13, [uv](https://docs.astral.sh/uv/), [Ollama](https://ollama.com), and an NVIDIA GPU
+(a 6 GB card is enough).
+
+```
+uv sync
+ollama pull nomic-embed-text
+ollama pull qwen3:4b-instruct
+
+uv run python scripts/download_fiqa.py            # FiQA into data/raw/
+uv run python scripts/build_index.py              # embeds 57,638 posts, about 25 min on an RTX 3050
+uv run python scripts/eval_retrieval.py --split dev    # tuning grid, writes results/retrieval_dev.json
+uv run python scripts/eval_retrieval.py --split test   # run once, writes results/retrieval_test.json
+uv run python scripts/check_reranker.py                # dev only: reranker wiring check
+uv run python scripts/eval_generation.py --n 100       # writes results/generation_test.json
+uv run python scripts/record_demo.py                   # needs the server running; writes static/demo.json
+uv run pytest                                     # 18 tests, no GPU or Ollama needed
+
+uv run uvicorn finrag.serve:app --port 8000       # API + web page at http://127.0.0.1:8000
+```
+
+The API reads the selected setup from `results/retrieval_dev.json`. Endpoints:
+- `POST /retrieve`: retrieval only, with an explanation of each result (its rank in the keyword and meaning lists,
+  its RRF score parts, and which words matched the question). It runs no LLM, so it is fast.
+- `POST /ask`: the same, plus the answer and which posts it cited. It returns 503 if the LLM call fails.
+- `POST /search` (plain ranked results), `GET /stats` (the measured results from `results/`), `GET /health`.
+
+The web page shows the answer and its five sources. Two collapsed sections explain how the posts were chosen
+(rank in each search, merge score) and the measured results. It calls `/retrieve` first so the sources appear
+before the answer, and reads every number from the API, so it cannot go stale. `?q=your+question` in the URL
+runs a question directly.
+
+**Recorded demo (no GPU needed to view).** `scripts/record_demo.py` saves real `/ask` outputs for nine fixed
+questions, plus the measured results, into `static/demo.json`. When the page finds no API behind it (for example
+when `static/` is served as a plain website), it replays those recordings and says clearly that they are recorded.
+Try it locally with `python -m http.server -d static 8765`.
+
+## Layout
+
+```
+src/finrag/   data.py, metrics.py, bm25.py, dense.py, hybrid.py, rerank.py, retriever.py, generate.py, serve.py
+scripts/      download_fiqa.py, build_index.py, eval_retrieval.py, check_reranker.py, eval_generation.py, record_demo.py
+tests/        metric, BM25, generation-parsing and API tests
+results/      every number in this README
+DECISIONS.md  what was decided and why
+STEPS.md      build plan and study guide
+```
+
+The previous version (Cohere API, upload-a-PDF, no evaluation) is in git history on `main`.

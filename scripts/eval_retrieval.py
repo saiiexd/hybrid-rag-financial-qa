@@ -66,9 +66,12 @@ class CachedReranker:
                 self.cache[f"{qid}|{d}"] = float(s)
         return sorted(doc_ids, key=lambda d: -self.cache[f"{qid}|{d}"])
 
-    def close(self) -> None:
+    def save(self) -> None:
         CACHE.mkdir(parents=True, exist_ok=True)
         self.path.write_text(json.dumps(self.cache))
+
+    def close(self) -> None:
+        self.save()
         self.reranker = None
         torch.cuda.empty_cache()
 
@@ -151,6 +154,8 @@ def run_dev():
                 cfg = {**base, "reranker": n, "depth": depth}
                 rows[name_of(cfg)] = rounded(evaluate_run(build_run(cfg, bm25_run, dense_run, qids, queries, rerankers), qrels))
                 cfg_by_name[name_of(cfg)] = cfg
+                rerankers[n].save()  # keep scores if the run is interrupted
+                print(f"{rows[name_of(cfg)]['ndcg@10']:.4f}  {name_of(cfg)}", flush=True)
     cost = {n: cr.ms_per_pair() for n, cr in rerankers.items()}
     for cr in rerankers.values():
         cr.close()
