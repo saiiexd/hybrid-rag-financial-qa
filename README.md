@@ -88,7 +88,7 @@ How to read it:
 - Reranker speed inside the dev tuning run was much slower than in isolation (about 17 to 35 pairs/s vs 243 pairs/s
   for MiniLM in `check_reranker.py`). The cause was not found, so timings from that run are not reported.
 
-## Pending (owner: Sai)
+## Pending
 
 - [ ] Human check of the judge: label 20 answers blind in `results/generation_manual_check.csv`, then report agreement here.
 - [ ] Error analysis of 20 test questions the selected setup misses entirely (`results/error_analysis.csv`), with counts by cause.
@@ -139,7 +139,6 @@ scripts/      download_fiqa.py, build_index.py, eval_retrieval.py, check_reranke
 tests/        metric, BM25, generation-parsing and API tests
 results/      every number in this README
 DECISIONS.md  what was decided and why
-STEPS.md      build plan and study guide
 ```
 
 The previous version (Cohere API, upload-a-PDF, no evaluation) is in git history on `main`.

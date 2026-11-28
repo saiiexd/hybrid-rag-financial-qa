@@ -1,4 +1,4 @@
-"""Build the worksheet for the step-7 error analysis (STEPS.md).
+"""Build the worksheet for the error analysis of retrieval misses.
 
 Picks 20 test questions (fixed seed) where the selected setup has no labelled-
 relevant post in its top 10, and writes results/error_analysis.csv with what

@@ -1,4 +1,4 @@
-"""Keyboard labelling for step 7, one item at a time. Saves after every answer; run again to resume.
+"""Keyboard labelling for the human checks, one item at a time. Saves after every answer; run again to resume.
 
   uv run python scripts/label.py manual   # label the 20 answers: s = SUPPORTED, p = PARTIAL, u = UNSUPPORTED
   uv run python scripts/label.py errors   # pick a cause for each of the 20 missed questions, plus an optional note

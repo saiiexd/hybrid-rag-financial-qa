@@ -13,8 +13,8 @@ and it runs on a 6 GB laptop GPU. Trade-off: a 4B generator is weaker than a hos
 system cannot be deployed on a free host as it is.
 
 **BM25 written from scratch on a scipy sparse matrix** instead of a library (rank_bm25, bm25s) or
-Elasticsearch. It is small (about 60 lines), fast enough (about 0.3 ms per query), and it can be explained line by line in
-an interview. It was checked against the BEIR paper's BM25 number (0.243 vs 0.236 nDCG@10 on test).
+Elasticsearch. It is small (about 60 lines), fast enough (about 0.3 ms per query), and every line of it is
+easy to inspect. It was checked against the BEIR paper's BM25 number (0.243 vs 0.236 nDCG@10 on test).
 
 **No chunking.** FiQA posts have a median of 90 words, and the labels are per post. Chunking would mean mapping
 chunk hits back to posts and would add a setting to tune for no clear gain. Posts longer than
@@ -33,7 +33,7 @@ questions. The test numbers in the README come from one run with those settings.
 **Generation evaluated without reference answers.** FiQA has none, so correctness is not claimed.
 Measured instead: citation validity, whether a cited post is labelled relevant, abstention, and an
 LLM-judge faithfulness score whose limits are stated (same model as the generator). The judge is checked
-against 20 human labels (step 7 in STEPS.md).
+against 20 blind human labels (pending, see README).
 
 **2026-11-28: final pipeline is hybrid (RRF k=10, BM25 weight 0.5) with no reranker.**
 Chosen by the rule fixed before any results: highest dev nDCG@10 over all 30 setups. On dev it beat dense alone

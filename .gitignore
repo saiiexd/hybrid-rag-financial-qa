@@ -1,17 +1,12 @@
 .env
 __pycache__/
 *.pyc
-.gemini/
-.agent/
-task.md
-implementation_plan.md
-walkthrough.md
-node_modules/
-dist/
-.vscode/
 .venv/
 .pytest_cache/
+.vscode/
 # FiQA data and the vector index are large; rebuild with scripts/download_fiqa.py and scripts/build_index.py
 data/
 results/*.log
 results/cache/
+# personal study notes
+STEPS.md
