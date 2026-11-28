@@ -8,5 +8,4 @@ __pycache__/
 data/
 results/*.log
 results/cache/
-# personal study notes
-STEPS.md
+results/generation_manual_check.csv

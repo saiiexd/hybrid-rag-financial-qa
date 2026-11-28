@@ -130,7 +130,7 @@ How to read it:
 - No reference answers: correctness and completeness of answers are not claimed.
 - Generation is evaluated on 100 questions, so rates have wide error bars (about ±10 points at 50%).
 - The LLM judge has not been validated against human labels, and the error analysis is automatic, not a
-  hand review of individual misses. `scripts/label.py` supports both human checks if they are done later.
+  hand review of individual misses.
 - A 4B local model is weaker than hosted models, and live questions need a GPU and Ollama. Without them, the page
   replays recorded answers (see below).
 - Reranker speed inside the dev tuning run was much slower than in isolation (about 17 to 35 pairs/s vs 243 pairs/s
@@ -180,7 +180,7 @@ Try it locally with `python -m http.server -d static 8765`. The same page is pub
 
 ```
 src/hybrid_rag/   data.py, metrics.py, bm25.py, dense.py, hybrid.py, rerank.py, retriever.py, generate.py, serve.py
-scripts/      download_fiqa.py, build_index.py, eval_retrieval.py, check_reranker.py, analyze_misses.py, eval_generation.py, record_demo.py, error_analysis_sheet.py, label.py
+scripts/      download_fiqa.py, build_index.py, eval_retrieval.py, check_reranker.py, analyze_misses.py, eval_generation.py, record_demo.py
 tests/        metric, BM25, generation-parsing and API tests
 static/       the web page (index.html) and its recorded demo (demo.json)
 results/      every number in this README
