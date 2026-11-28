@@ -48,6 +48,31 @@ Source: `results/retrieval_test.json`. The dev tuning grid (30 setups) is in `re
 4. **Choosing on dev mattered.** On dev, the original design (equal-weight RRF) scored below dense alone
    (0.379 vs 0.398). The BM25 weight was the setting that made hybrid worth having.
 
+### Where retrieval fails (all 212 test misses, measured automatically)
+
+A miss is a test question with no labelled-relevant post in the top 10 (212 of 648). Each miss is compared with
+the 436 hits on quantities that need no human judgement (`scripts/analyze_misses.py`, `results/miss_analysis.json`).
+
+| Measure | Misses | Hits |
+|---|---|---|
+| Relevant post found, but ranked 11th or lower | 64% | — |
+| Relevant post in neither search's top 100 | 36% | — |
+| Share of question terms that appear in the relevant post (median) | 0.40 | 0.67 |
+| Low term overlap (at most 25% of question terms in the post) | 27% | 2.5% |
+| Short question (3 terms or fewer) | 7.1% | 2.8% |
+| Relevant post cut before embedding | 0.9% | 0.2% |
+| Labelled-relevant posts per question (mean) | 2.1 | 2.9 |
+
+What this suggests (correlations, not proven causes):
+- **Most misses are a ranking problem, not a search problem.** In 64% of misses a relevant post was retrieved but
+  ranked below 10th, so a better second stage could recover them. The off-the-shelf rerankers did not; a reranker
+  trained on finance Q&A is the obvious next experiment.
+- **Different wording is the clearest signal.** Low term overlap is about 10 times more common in misses than in
+  hits. Dense search is meant to handle this, and it does not fully.
+- **Questions with fewer labelled answers miss more often** (2.1 vs 2.9 labelled posts). Fewer targets make a miss
+  more likely, and some of these misses may be relevant posts nobody labelled. That cannot be measured automatically.
+- **Short questions and cut posts are minor** (7% and under 1% of misses).
+
 ## Generation results (100 test questions, fixed random sample, seed 0)
 
 FiQA has relevance labels but **no reference answers**, so answer correctness is not measured. The table shows what
@@ -83,14 +108,11 @@ How to read it:
 - Relevance labels are incomplete, so some "misses" are relevant posts nobody labelled. This affects every number above.
 - No reference answers: correctness and completeness of answers are not claimed.
 - Generation is evaluated on 100 questions, so rates have wide error bars (about ±10 points at 50%).
-- The LLM judge has not been validated against human labels.
+- The LLM judge has not been validated against human labels, and the error analysis is automatic, not a
+  hand review of individual misses. `scripts/label.py` supports both human checks if they are done later.
 - A 4B local model is weaker than hosted models, and the system needs a GPU and Ollama, so it is not deployed.
 - Reranker speed inside the dev tuning run was much slower than in isolation (about 17 to 35 pairs/s vs 243 pairs/s
   for MiniLM in `check_reranker.py`). The cause was not found, so timings from that run are not reported.
-
-## Pending
-
-- [ ] Error analysis of 20 test questions the selected setup misses entirely (`results/error_analysis.csv`), with counts by cause.
 
 ## Run it
 
@@ -107,6 +129,7 @@ uv run python scripts/build_index.py              # embeds 57,638 posts, about 2
 uv run python scripts/eval_retrieval.py --split dev    # tuning grid, writes results/retrieval_dev.json
 uv run python scripts/eval_retrieval.py --split test   # run once, writes results/retrieval_test.json
 uv run python scripts/check_reranker.py                # dev only: reranker wiring check
+uv run python scripts/analyze_misses.py                # error analysis of all test misses
 uv run python scripts/eval_generation.py --n 100       # writes results/generation_test.json
 uv run python scripts/record_demo.py                   # needs the server running; writes static/demo.json
 uv run pytest                                     # 18 tests, no GPU or Ollama needed
@@ -134,7 +157,7 @@ Try it locally with `python -m http.server -d static 8765`.
 
 ```
 src/finrag/   data.py, metrics.py, bm25.py, dense.py, hybrid.py, rerank.py, retriever.py, generate.py, serve.py
-scripts/      download_fiqa.py, build_index.py, eval_retrieval.py, check_reranker.py, eval_generation.py, record_demo.py, error_analysis_sheet.py
+scripts/      download_fiqa.py, build_index.py, eval_retrieval.py, check_reranker.py, analyze_misses.py, eval_generation.py, record_demo.py, error_analysis_sheet.py, label.py
 tests/        metric, BM25, generation-parsing and API tests
 results/      every number in this README
 DECISIONS.md  what was decided and why
